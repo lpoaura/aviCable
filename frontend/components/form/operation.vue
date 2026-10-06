@@ -146,7 +146,7 @@ const initData = async () => {
       }
       cablesStore.formEquipments = operation.properties.equipments
       Object.assign(opData, opdata)
-      selectedFeature.value = operation
+      coordinatesStore.setSelectedFeature(operation)
       equipmentsReady.value = true
     }
   }

@@ -24,7 +24,7 @@ export const useMortalityStore = defineStore("mortality", {
       return state.mortalityData?.features;
     },
     getMortalitySpecies(state): Species[] {
-      const rowList = state.mortalityData?.features.map(
+      const rowList = state.mortalityData?.features?.map(
         (i) => i.properties?.species
       );
       const unique = rowList.filter(

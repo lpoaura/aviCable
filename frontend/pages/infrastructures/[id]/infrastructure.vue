@@ -27,7 +27,7 @@
 
 
 
-<script setup>
+<script setup lang="ts">
 definePageMeta({
   middleware: 'auth',
 })
@@ -44,7 +44,8 @@ const getData = async () => {
   console.debug('getData route.params.id', infrastructureId.value);
   if (infrastructureId.value) {
     try {
-      const data = await api.get<Infrastructure>(`/api/v1/cables/infrastructures/${infrastructureId.value}`);
+      const data = await api.get<Infrastructure> (`/api/v1/cables/infrastructures/${infrastructureId.value}`);
+      console.log('getData', data)
       infrastructure.value = data; // Assign the fetched data to the infrastructure ref
       coordinatesStore.setSelectedFeature(data); // Assuming data is the correct structure
     } catch (error) {
@@ -56,7 +57,7 @@ const getData = async () => {
 
 onMounted(async () => {
   await getData()
-  console.debug('infrastructure mounted', infrastructure)
+  console.debug('infrastructure mounted', infrastructure.value)
 })
 
 </script>

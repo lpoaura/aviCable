@@ -257,7 +257,7 @@ const infrastructureOnEachFeature = (feature: CablesFeature, layer: Layer) => {
       mortalityGetInfrastructure.value = !mortalityGetInfrastructure.value
     }
     else {
-      selectedFeature.value = feature
+      coordinatesStore.setSelectedFeature(feature)
     }
   })
 
@@ -467,7 +467,8 @@ const displaySelectedFeature = (feature: Feature) => {
   bufferedSelectedFeature.value = buffer(feature, 100, { units: 'meters' })
 }
 
-watch(() => selectedFeature.value, (newVal, oldVal) => {
+watch(() => selectedFeature, (newVal, oldVal) => {
+  console.log('MAP selectedFeature', newVal)
   if (newVal && JSON.stringify(newVal) !== JSON.stringify(oldVal)) {
     displaySelectedFeature(newVal)
   }

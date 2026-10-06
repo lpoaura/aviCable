@@ -26,7 +26,7 @@ useHead({
 
 const route = useRoute()
 
-const coordinateStore = useCoordinatesStore()
+const coordinatesStore = useCoordinatesStore()
 
 
 const {
@@ -39,7 +39,7 @@ const {
   )
 )
 
-const { selectedFeature, center, zoom } = storeToRefs(coordinateStore)
+const {  center, zoom } = storeToRefs(coordinatesStore)
 
 const onUpdate = async () => {
   console.log('get update')
@@ -48,11 +48,11 @@ const onUpdate = async () => {
 }
 
 const zoomTo = () => {
-  console.log('infrastructure', infrastructure.value)
+  console.log('<zoomTo> infrastructure', infrastructure.value)
   const infraCentroid = centroid(infrastructure.value)
-  console.log('infraCentroid', infraCentroid)
+  console.log('<zoomTo> infraCentroid', infraCentroid)
   center.value = infraCentroid?.geometry.coordinates.reverse()
-  selectedFeature.value = infrastructure.value
+  coordinatesStore.setSelectedFeature(infrastructure.value)
   zoom.value = 14
 }
 

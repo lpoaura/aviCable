@@ -231,7 +231,7 @@ const initData = async () => {
         geom: data.geometry,
       }
       Object.assign(mortalityData, mortalitydata)
-      selectedFeature.value = data
+      coordinatesStore.setSelectedFeature(data)
     }
   }
   // const opData = null

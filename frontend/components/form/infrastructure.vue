@@ -71,10 +71,10 @@ const infrastructureData = reactive({
 watch(
   () => infrastructure,
   (newInfrastructure) => {
-    console.debug('wATCHER INFRA', newInfrastructure, infrastructure)
-    if (newInfrastructure?.value) {
-      infrastructureData.geom = newInfrastructure.value.geometry;
-      infrastructureData.network_type_id = newInfrastructure.value.properties?.network_type?.id;
+    console.debug('wATCHER INFRA', newInfrastructure, newInfrastructure?.value, infrastructure)
+    if (newInfrastructure) {
+      infrastructureData.geom = newInfrastructure.geometry;
+      infrastructureData.network_type_id = newInfrastructure.properties?.network_type?.id;
     }
   },
   { immediate: true } // This will also run the watcher immediately with the current value

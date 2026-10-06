@@ -48,6 +48,9 @@ export const useCoordinatesStore = defineStore("coordinates", {
     getNewGeoJSONObject(state) {
       return state.newGeoJSONObject;
     },
+    bufferedSelectedFeature(state) {
+      return state.selectedFeature
+    }
   },
   actions: {
     setbbox(data: string) {

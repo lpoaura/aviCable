@@ -110,7 +110,7 @@ const showDetail = (rowItem) => {
 
 
 const handleRowClick = (_, object) => {
-  selectedFeature.value = object.item
+  coordinatesStore.setSelectedFeature(object.item);
 }
 
 const colorRowItem = (item) => {
