@@ -12,7 +12,7 @@
                   </v-col>
                   <v-col cols="12">
                     <v-autocomplete v-model="diagData.arming_id" chips
-                      :items="armingItems.sort((a, b) => a.label.localeCompare(b.label))" item-title="label"
+                      :items="(armingItems || []).sort((a, b) => a.label.localeCompare(b.label))" item-title="label"
                       item-value="id" :rules="[rules.required]" hide-selected :label="$t('armings')" multiple
                       deletable-chips variant="solo" density="compact" />
                   </v-col>

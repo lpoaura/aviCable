@@ -57,7 +57,7 @@ export const useNomenclaturesStore = defineStore("nomenclatures", {
         const infraTypeId: number | undefined = this.infrastructureType?.find((elem: NomenclatureItem) => elem.code === code)?.id
         console.debug('<getArmingItems> infraTypeId', infraTypeId)
         console.debug('<getArmingItems>',infraTypeId ? (this.armingItems?.filter(item => item.parents?.includes(infraTypeId)))?.filter(item => item.parents?.includes(network_type)) : [])
-        return infraTypeId ? (this.armingItems?.filter(item => item.parents?.includes(infraTypeId)))?.filter(item => item.parents?.includes(network_type)) : []
+        return infraTypeId ? ((this.armingItems?.filter(item => item.parents?.includes(infraTypeId)))?.filter(item => item.parents?.includes(network_type)) || []) : []
       }
     },
     getEquipmentItems() {

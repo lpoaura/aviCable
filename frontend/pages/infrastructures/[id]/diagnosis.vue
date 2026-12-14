@@ -35,13 +35,18 @@ const diagnosis = ref(null)
 const infrastructure = ref(null)
 const {formInfrastructure, formInfrastructureId }= storeToRefs(cablesStore)
 const infrastructureId = computed(() => route.params.id)
-const infrastructureType = ref(null)
+const infrastructureType = ref('')
+
+const normalizeType = (val: any): string => {
+  const str = Array.isArray(val) ? val[0] : val
+  return typeof str === 'string' ? str : ''
+}
 
 const init = async () =>{
   console.log('diagnosis initial getData')
   const data = await api.get<Infrastructure>(`/api/v1/cables/infrastructures/${route.params.id}`);
   coordinatesStore.setSelectedFeature(data)
-  infrastructureType.value = data ? data.resourcetype : route.query.type;
+  infrastructureType.value = data ? data.resourcetype : normalizeType(route.query.type);
   formInfrastructure.value = data
   formInfrastructureId.value = data?.properties.id;
   if (route.query.id_diagnosis) {
@@ -52,7 +57,7 @@ const init = async () =>{
 
 watch(infrastructure.value, (newVal) => {
   console.log('WATCH infrastructure.value')
-  infrastructureType.value = newVal ? newVal.value.resourcetype : route.query.type;
+  infrastructureType.value = newVal ? newVal.value.resourcetype : normalizeType(route.query.type);
   formInfrastructure.value = infrastructureId.value
 });
 

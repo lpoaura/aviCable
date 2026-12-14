@@ -112,7 +112,8 @@ const createNewInfrastructure = async () => {
   try {
     infrastructureData.geom = newGeoJSONObject.value?.geometry
     console.debug('infrastructureData.geom', infrastructureData.geom)
-    const url = infrastructureId.value ? `/api/v1/cables/${infrastructureType.toLowerCase()}s/${infrastructureId.value}/` : `/api/v1/cables/${infrastructureType.toLowerCase()}s/`
+    const typeSlug = typeof infrastructureType === 'string' ? infrastructureType.toLowerCase() : ''
+    const url = infrastructureId.value ? `/api/v1/cables/${typeSlug}s/${infrastructureId.value}/` : `/api/v1/cables/${typeSlug}s/`
     const data = infrastructureId.value ? await api.patch<CablesFeature>(url, infrastructureData) : await api.post<CablesFeature>(url, infrastructureData)
     cablesStore.setFormInfrastructureId(data?.properties?.id)
     return data

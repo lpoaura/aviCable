@@ -18,5 +18,9 @@ useHead({
     { name: 'description', content: 'Edit infrastructure' }
   ],
 })
-const infrastructureType = computed(()=> route.query.type || '')
+const infrastructureType = computed(() => {
+  const type = route.query.type
+  if (Array.isArray(type)) return type[0] || ''
+  return typeof type === 'string' ? type : ''
+})
 </script>

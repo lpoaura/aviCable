@@ -14,9 +14,9 @@
         </v-row>
         <v-row>
           <v-col cols="12" md="4">
-            <v-date-input v-model="selectedMedia.date" :locale="currentLocale?.code" :label="t('date')" prepend-icon=""
+            <v-text-field v-model="selectedMedia.date" type="date" :label="t('date')" prepend-icon=""
               prepend-inner-icon="mdi-calendar" variant="solo" density="compact" :rules="[rules.required]"
-              :max="new Date()" required />
+              :max="maxDate" required />
           </v-col>
           <v-col cols="12" md="4">
             <v-text-field v-model="selectedMedia.author" :counter="100" :label="t('author')" required variant="solo"
@@ -54,6 +54,7 @@ const { selectedMedia } = storeToRefs(mediaStore)
 
 const locale = useLocale()
 const currentLocale = computed(() => locales.value.find(item => item.code == locale.value))
+const maxDate = new Date().toISOString().split('T')[0]
 
 const rules = reactive({
   required: (v: string | number) => !!v || t('valid.required'),

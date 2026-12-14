@@ -1,6 +1,6 @@
 <template>
   <NuxtLayout name="view">
-    <template #map><map-search :edit-mode="true" :mode="route.query.type?.toLowerCase()" /></template>
+    <template #map><map-search :edit-mode="true" :mode="infrastructureType" /></template>
     <v-layout full-height>
       <v-app-bar density="compact" color="blue-grey-lighten-5">
         <v-app-bar-title>
@@ -42,6 +42,11 @@ const coordinatesStore = useCoordinatesStore()
 const route = useRoute()
 const router = useRouter()
 const infrastructureId = computed(() => route.params.id)
+const infrastructureType = computed(() => {
+  const type = route.query.type
+  const str = Array.isArray(type) ? type[0] : type
+  return typeof str === 'string' ? str.toLowerCase() : ''
+})
 
 onMounted(async () => {
   const infrastructure = await api.get(`/api/v1/cables/infrastructures/${infrastructureId.value}/`)

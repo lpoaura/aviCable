@@ -8,9 +8,9 @@
               <v-container>
                 <v-row>
                   <v-col lg="6" md="12">
-                    <v-date-input v-model="formDate" :locale="currentLocale?.code"  label="Date de visite" prepend-icon=""
+                    <v-text-field v-model="formDate" type="date" label="Date de visite" prepend-icon=""
                       prepend-inner-icon="mdi-calendar" variant="solo" density="compact" :rules="[rules.required]"
-                      :max="new Date()" />
+                      :max="maxDate" />
                   </v-col>
                   <v-col lg="6" md="12">
                     <v-select v-model="opData.neutralization_level" :items="neutralizationLevelItems"
@@ -103,6 +103,7 @@ const opData = reactive<OperationData>({
 
 const locale = useLocale()
 const currentLocale = computed(() => locales.value.find(item => item.code == locale.value))
+const maxDate = new Date().toISOString().split('T')[0]
 
 watch(newGeoJSONObject, (value: Feature) => {
   if (value) {

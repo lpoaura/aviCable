@@ -16,7 +16,7 @@
     <v-dialog v-if="!edit && modalItem" :max-width="mobile ? '100%' : '70%'" v-model="modal">
       <template #default="{ isActive }">
         <v-card prepend-icon="mdi-camera"
-          :title="!!modalItem.id ? `#${modalItem.id} ${format(modalItem.date, 'yyyy-MM-dd')}` : format(modalItem.date, 'yyyy-MM-dd')"
+          :title="modalTitle"
           :subtitle="([modalItem.author, modalItem.source]).join(', ')">
           <template v-slot:append>
             <v-icon color="primary" icon="mdi-close" @click="isActive.value = false"></v-icon>
@@ -50,7 +50,10 @@ const { selectedMedia } = storeToRefs(mediaStore)
 const items = computed(() => medias.map((media: MediaData) => {
   const titleValues= []
   if(!media.id) {titleValues.push(`[new]`)}
-  if (media.date) {titleValues.push(format(media.date, 'yyyy-MM-dd'))}
+  if (media.date) {
+    const d = media.date instanceof Date ? media.date : new Date(media.date)
+    if (!isNaN(d.getTime())) titleValues.push(format(d, 'yyyy-MM-dd'))
+  }
   titleValues.push(`(${media.author || '-'} / ${media.source || '-'})`)
   return {
     prependAvatar: media.storage instanceof File ? URL.createObjectURL(media.storage) : media.storage,
@@ -69,6 +72,13 @@ const showModal = (item: MediaData) => {
   modal.value = true
   modalItem.value = item
 }
+
+const modalTitle = computed(() => {
+  if (!modalItem.value) return ''
+  const d = modalItem.value.date instanceof Date ? modalItem.value.date : new Date(modalItem.value.date)
+  const dateStr = !isNaN(d.getTime()) ? format(d, 'yyyy-MM-dd') : ''
+  return modalItem.value.id ? `#${modalItem.value.id} ${dateStr}` : dateStr
+})
 
 onUnmounted(() => {
   mediaStore.purgeSelectedMedia()

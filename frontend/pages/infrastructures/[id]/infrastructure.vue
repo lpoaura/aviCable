@@ -38,7 +38,11 @@ const route = useRoute()
 
 const infrastructure = ref({})
 const infrastructureId = computed(() => route.params.id)
-const infrastructureType = computed(() => route.query.type?.toLowerCase())
+const infrastructureType = computed(() => {
+  const type = route.query.type
+  const str = Array.isArray(type) ? type[0] : type
+  return typeof str === 'string' ? str.toLowerCase() : ''
+})
 
 const getData = async () => {
   console.debug('getData route.params.id', infrastructureId.value);
