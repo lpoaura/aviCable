@@ -15,7 +15,7 @@ export const useCablesStore = defineStore('cables', {
     formDate: new Date() as Date,
     formInfrastructureId: null as number | null,
     formInfrastructure: {} as CablesFeature,
-    controller: null as AbortController | null,
+    controllers: new Set<AbortController>(),
     enedisInfrastructure: {} as NetworkFeatureCollection,
     rteInfrastructure: {} as FeatureCollection,
     formEquipments: [] as Equipment[],
@@ -82,11 +82,10 @@ export const useCablesStore = defineStore('cables', {
       this.formDate = date;
     },
     async getInfstrData(params: Object) {
-      if (this.controller === null) {
-        this.controller = new AbortController();
-      }
-      const { signal } = this.controller;
-      console.debug('<getInfstrData> this.controller', this.controller)
+      const controller = new AbortController();
+      this.controllers.add(controller);
+      const { signal } = controller;
+      console.debug('<getInfstrData> controller', controller)
       try {
         this.infstrDataLoadingStatus = true
         console.debug("getInfstrData signal", signal)
@@ -104,15 +103,14 @@ export const useCablesStore = defineStore('cables', {
       } finally {
         // Reset loading status and controller
         this.infstrDataLoadingStatus = false;
-        this.controller = null; // Reset the controller after the request
+        this.controllers.delete(controller);
       }
 
     },
     async getOpData(params) {
-      if (this.controller === null) {
-        this.controller = new AbortController();
-      }
-      const { signal } = this.controller;
+      const controller = new AbortController();
+      this.controllers.add(controller);
+      const { signal } = controller;
       try {
         const data = await api.get<OperationFeatureCollection>(
           '/api/v1/cables/operations/', { signal, params }
@@ -126,15 +124,14 @@ export const useCablesStore = defineStore('cables', {
         }
       } finally {
         // Reset loading status and controller
-        this.controller = null; // Reset the controller after the request
+        this.controllers.delete(controller);
       }
 
     },
     async getAllInfrastructureData(params) {
-      if (this.controller === null) {
-        this.controller = new AbortController();
-      }
-      const { signal } = this.controller;
+      const controller = new AbortController();
+      this.controllers.add(controller);
+      const { signal } = controller;
       try {
         this.infstrDataLoadingStatus = true
         const [infstrData, opData] = await Promise.all([
@@ -156,7 +153,7 @@ export const useCablesStore = defineStore('cables', {
       } finally {
         // Reset loading status and controller
         this.infstrDataLoadingStatus = false;
-        this.controller = null; // Reset the controller after the request
+        this.controllers.delete(controller);
       }
     },
     async getEnedisInfrastructure(bbox: string) {
@@ -168,10 +165,9 @@ export const useCablesStore = defineStore('cables', {
         format: "geojson",
         size: "10000",
       }
-      if (this.controller === null) {
-        this.controller = new AbortController();
-      }
-      const { signal } = this.controller;
+      const controller = new AbortController();
+      this.controllers.add(controller);
+      const { signal } = controller;
       console.debug('getEnedisInfrastructure', signal)
       console.debug('query params', { signal, params })
       try {
@@ -236,7 +232,7 @@ export const useCablesStore = defineStore('cables', {
         }
       } finally {
         // Reset loading status and controller
-        this.controller = null; // Reset the controller after the request
+        this.controllers.delete(controller);
       }
     },
     async getRteInfrastructure(bbox: string) {
@@ -250,10 +246,9 @@ export const useCablesStore = defineStore('cables', {
       }
       const paramsPylones = { ...paramsLines }
       paramsPylones.where = `in_bbox(geo_point_pylone,${bbox})`
-      if (this.controller === null) {
-        this.controller = new AbortController();
-      }
-      const { signal } = this.controller;
+      const controller = new AbortController();
+      this.controllers.add(controller);
+      const { signal } = controller;
       try {
         const [{ data: Lines }, { data: Pylones }] = await Promise.all([
           useFetch<FeatureCollection>(
@@ -278,15 +273,12 @@ export const useCablesStore = defineStore('cables', {
         }
       } finally {
         // Reset loading status and controller
-        this.controller = null; // Reset the controller after the request
+        this.controllers.delete(controller);
       }
     },
     cancelRequest() {
-      console.debug('cancelRequest abort request - 1', this.controller)
-      this.controller?.abort()
-      console.debug('cancelRequest abort request - 2', this.controller)
-      this.controller = null;
-      console.debug('cancelRequest abort request - 3', this.controller)
+      this.controllers.forEach((controller) => controller.abort());
+      this.controllers.clear();
     },
     setFormInfrastructureId(id: number) {
       this.formInfrastructureId = id

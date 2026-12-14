@@ -13,7 +13,7 @@ export const useMortalityStore = defineStore("mortality", {
     mortalityItem: {} as Feature,
     mortalityDataLoadingStatus: false,
     error: null,
-    controller: null,
+    controllers: new Set<AbortController>(),
   }),
   getters: {
     // // get FeatureCollection data
@@ -46,9 +46,10 @@ export const useMortalityStore = defineStore("mortality", {
   },
   actions: {
     async getMortalityData(params: { [key: string]: string | null }) {
-      this.controller = new AbortController();
-      const { signal } = this.controller;
-      console.debug("getMortalityData", this.controller, signal);
+      const controller = new AbortController();
+      this.controllers.add(controller);
+      const { signal } = controller;
+      console.debug("getMortalityData", controller, signal);
       try {
         this.mortalityDataLoadingStatus = true;
         const data = await api.get<FeatureCollection>("/api/v1/mortality/", { signal, params });
@@ -61,13 +62,12 @@ export const useMortalityStore = defineStore("mortality", {
         }
       } finally {
         this.mortalityDataLoadingStatus = false;
-        this.controller = null;
+        this.controllers.delete(controller);
       }
     },
     cancelRequest() {
-      console.debug('mortality abort request')
-      this.controller?.abort()
-      this.controller = null;
+      this.controllers.forEach((controller) => controller.abort());
+      this.controllers.clear();
     },
     setMortalityItem(data: Feature) {
       this.mortalityItem = data;

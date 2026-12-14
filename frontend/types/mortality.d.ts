@@ -11,7 +11,7 @@ export interface MortalityStoreState {
   mortalityItem: Feature;
   mortalityDataLoadingStatus: boolean;
   error: Error | null;
-  controller: AbortController | null;
+  controllers: Set<AbortController>;
 }
 
 export interface MortalityData {

@@ -14,15 +14,14 @@ export const useGeoAreasStore = defineStore('geoAreas', {
     departmentsVisible: false,
     // pointData: {}, // Pole and Pylon data
     // lineData: {}, // Cable lines data
-    controller: null as AbortController | null,
+    controllers: new Set<AbortController>(),
   }),
   actions: {
     async getMunicipalities(params: GeoAreasFetchParams) {
-      if (this.controller === null) {
-        this.controller = new AbortController();
-      }
-      const { signal } = this.controller;
-      console.debug('<getMunicipalities> this.controller', this.controller)
+      const controller = new AbortController();
+      this.controllers.add(controller);
+      const { signal } = controller;
+      console.debug('<getMunicipalities> controller', controller)
       try {
         params['type__code'] = "ADMIN_COM"
         console.debug("getMunicipalities signal", signal)
@@ -38,16 +37,13 @@ export const useGeoAreasStore = defineStore('geoAreas', {
         }
       } finally {
         // Reset loading status and controller
-        this.controller = null; // Reset the controller after the request
+        this.controllers.delete(controller);
       }
     },
 
     cancelRequest() {
-      console.debug('cancelRequest abort request - 1', this.controller)
-      this.controller?.abort()
-      console.debug('cancelRequest abort request - 2', this.controller)
-      this.controller = null;
-      console.debug('cancelRequest abort request - 3', this.controller)
+      this.controllers.forEach((controller) => controller.abort());
+      this.controllers.clear();
     },
   }
 })

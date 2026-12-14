@@ -554,6 +554,7 @@ const debounce = <T extends (...args: any[]) => any>(func: T, delay: number) => 
 const handleBBox = debounce((bbox: BBox) => {
   cableStore.cancelRequest();
   mortalityStore.cancelRequest();
+  geoAreasStore.cancelRequest();
 
   if (zoom.value >= 10 && bbox) {
     const params = { in_bbox: bbox }
@@ -593,7 +594,7 @@ const handleBBox = debounce((bbox: BBox) => {
   //   closedSymbol: '►',
   //   openedSymbol: '▼'
   // }).addTo(mapObject.value);
-}, 1000);
+}, 400);
 
 // Watch for changes in bbox
 watch(bbox, (newVal, _oldVal) => {
