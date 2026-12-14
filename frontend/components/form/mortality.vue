@@ -26,7 +26,7 @@
                   </v-col>
                   <v-col cols="12" md="6">
                     <v-text-field v-model="mortalityData.count" type="number" :label="$t('mortality.count')"
-                      :placeholder="$t('mortality.count')" variant="solo" density="compact" min="0" max="100" />
+                      :placeholder="$t('mortality.count')" variant="solo" density="compact" min="0" max="100"/>
 
                   </v-col>
 
@@ -68,8 +68,8 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer />
-        <v-btn :disabled="!(formValid && !!newGeoJSONObject)" variant="flat" color="green"
-          prepend-icon="mdi-content-save-all" @click="submit">{{
+        <v-btn variant="flat" color="green"
+          prepend-icon="mdi-content-save-all" @click="handleSubmit">{{
             $t('app.valid')
           }}</v-btn>
       </v-card-actions>
@@ -83,12 +83,14 @@ import type { Geometry } from 'geojson'
 import { storeToRefs } from 'pinia'
 import { getLocaleDateString } from '~/helpers/formHelpers'
 import type { MortalityFeature, Mortality, Species } from '~/types/mortality'
+import type { CablesFeature } from '~/types/cables'
 
 // const { mortality } = defineProps(['mortality'])
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
 
+const authStore = useAuthStore()
 const notificationStore = useNotificationStore()
 const coordinatesStore = useCoordinatesStore()
 const nomenclaturesStore = useNomenclaturesStore()
@@ -102,6 +104,7 @@ const speciesSearch = ref(null)
 const specieSearchEntries = ref<Species[]>([])
 
 
+const form = ref()
 const formValid = ref(true)
 const formDate = ref(new Date(Date.now() - new Date().getTimezoneOffset() * 60000))
 
@@ -111,10 +114,10 @@ const mortalityData = reactive<Mortality>({
   date: new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
     .toISOString()
     .substr(0, 10),
-  author: null,
+  author: authStore.userInfo?.full_name ?? authStore.userInfo?.username ?? null,
   species_id: null, // null,
   infrstr_id: null,
-  count: null,
+  count: 1,
   death_cause_id: null,
   data_source: null,
   data_source_url: null,
@@ -170,7 +173,7 @@ const createData = async () => {
   mortalityData.date = cablesStore.getFormDate?.toISOString().substring(0, 10)
   mortalityData.media_id = await createMedias()
   mortalityData.geom = newGeoJSONObject.value.geometry || mortalityData.geom
-  mortalityData.count = mortalityData.count == "" ? mortalityData.count : null
+  mortalityData.count = mortalityData.count === "" || mortalityData.count === null ? null : Number(mortalityData.count)
   const url = mortalityId.value ? `/api/v1/mortality/${mortalityId.value}/` : '/api/v1/mortality/'
   try {
     const data = mortalityId.value ? await api.put<MortalityFeature>(url, mortalityData) : await api.post(url, mortalityData)
@@ -200,6 +203,28 @@ const createData = async () => {
 
 
 
+
+const handleSubmit = async () => {
+  const { valid } = await form.value.validate()
+
+  if (!valid) {
+    notificationStore.setInfo({
+      type: 'warning',
+      msg: 'Veuillez remplir tous les champs obligatoires'
+    })
+    return
+  }
+  console.log('newGeoJSONObject',newGeoJSONObject, newGeoJSONObject.value, !newGeoJSONObject.value)
+  if (!newGeoJSONObject.value) {
+    notificationStore.setInfo({
+      type: 'warning',
+      msg: 'Veuillez sélectionner un point sur la carte'
+    })
+    return
+  }
+
+  await submit()
+}
 
 const submit = async () => {
   const data = await createData()
@@ -231,6 +256,18 @@ const initData = async () => {
         geom: data.geometry,
       }
       Object.assign(mortalityData, mortalitydata)
+      const infrstr = data.properties.infrstr
+      if (infrstr && typeof infrstr === 'object') {
+        mortalityInfrastructure.value = {
+          type: 'Feature',
+          geometry: data.geometry,
+          properties: {
+            id: infrstr.id,
+            network_type: infrstr.network_type,
+          },
+          resourcetype: data.properties.resourcetype ?? undefined,
+        } as CablesFeature
+      }
       coordinatesStore.setSelectedFeature(data)
     }
   }
@@ -244,6 +281,9 @@ const createMedias = async () => {
 }
 
 onMounted(() => {
+  if (!mortalityId.value && !mortalityData.author) {
+    mortalityData.author = authStore.userInfo?.full_name ?? authStore.userInfo?.username ?? null
+  }
   initData()
 })
 
