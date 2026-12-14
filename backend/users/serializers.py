@@ -79,6 +79,7 @@ class UserSimpleSerializer(ModelSerializer):
 class CustomUserSerializer(ModelSerializer):
     """Serializer for Media model"""
 
+    areas = NomenclatureSerializer(many=True, read_only=True)
     organismmember_set = OrganismMemberSetSerializer(many=True, read_only=True)
 
     class Meta:
@@ -95,13 +96,6 @@ class CustomUserSerializer(ModelSerializer):
             "organismmember_set",
             "areas",
         ]
-
-    # def create(self, validated_data):
-    #     # user = self.context["request"].user
-    #     # validated_data["created_by"] = user
-    #     # validated_data["updated_by"] = user
-    #     validated_data["is_active"] = False
-    #     return super().create(validated_data)
 
 
 class ActivateAccountSerializer(ModelSerializer):

@@ -54,7 +54,7 @@
 <script setup lang="ts">
 import zxcvbn from 'zxcvbn';
 import {generateSnackbarMessage} from '~/helpers/messageHelpers'
-// import type { ApiErrorResponse } from '~/types/commons';
+import type { SignUpFormData } from '~/types/user'
 const { t } = useI18n()
 const router = useRouter()
 
@@ -62,15 +62,15 @@ const router = useRouter()
 const confirmPassword = ref(null)
 const formValid = ref(false)
 const loading = ref(false)
-const formValue = reactive({
-    username: null,
-    password: null,
-    first_name: null,
-    last_name: null,
-    email: null,
-    phone: null,
-    organisms: null,
-    areas: null
+const formValue = reactive<SignUpFormData>({
+    username: '',
+    password: '',
+    first_name: '',
+    last_name: '',
+    email: '',
+    phone: '',
+    organisms: '',
+    areas: []
 })
 const required = reactive([v => !!v || t('valid.required')])
 const listRequired = reactive([v => {
@@ -134,23 +134,24 @@ const pwdStrength = computed(() => {
 })
 
 const signUp = async () => {
-    console.debug('proceed signUp', formValue)
-    const config = useRuntimeConfig()
-    const { data, error } = await useFetch(`${config.public.baseURL}/api/v1/user/`, { method: 'post', body: formValue })
-    if (error.value) {
-        console.error(error.value.data)
-        console.debug(data.value)
-
-        notificationStore.setInfo({
-            type: 'error',
-            msg: `${generateSnackbarMessage(error.value.data)}`
-        })
-    } else {
+    loading.value = true
+    try {
+        const data = await authStore.signUp(formValue)
         router.push('/')
         notificationStore.setInfo({
             type: 'success',
-            msg: `User ${data.value?.username} successfully created, an email have been sent to administrators to valid your registration`
+            msg: `User ${data?.username} successfully created, an email have been sent to administrators to valid your registration`
         })
+    } catch (err: any) {
+        console.error(err?.data ?? err)
+        notificationStore.setInfo({
+            type: 'error',
+            msg: err?.data
+                ? generateSnackbarMessage(err.data)
+                : (err instanceof Error ? err.message : String(err))
+        })
+    } finally {
+        loading.value = false
     }
 }
 </script>

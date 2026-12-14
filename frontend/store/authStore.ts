@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { jwtDecode } from 'jwt-decode'
 import dayjs from 'dayjs'
-import type { UserSimple, Credentials } from '~/types/user'
+import type { UserSimple, Credentials, SignUpFormData } from '~/types/user'
 
 interface AuthTokens {
     access: string
@@ -14,7 +14,12 @@ interface JwtPayload {
     email?: string
 }
 
-interface AuthedFetchOptions extends RequestInit {
+type HttpMethod =
+    | 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'CONNECT' | 'TRACE'
+    | 'get' | 'post' | 'put' | 'patch' | 'delete' | 'head' | 'options' | 'connect' | 'trace'
+
+interface AuthedFetchOptions extends Omit<RequestInit, 'method'> {
+    method?: HttpMethod
     _retry?: boolean
 }
 
@@ -40,8 +45,9 @@ export const useAuthStore = defineStore('auth', {
             const stored = localStorage.getItem('authTokens')
             if (!stored) return
 
-            this.authTokens = JSON.parse(stored)
-            this.user = jwtDecode(this.authTokens.access)
+            const tokens = JSON.parse(stored) as AuthTokens
+            this.authTokens = tokens
+            this.user = jwtDecode(tokens.access)
             this.isAuthenticated = true
 
             this.fetchUserInfo().catch(() => {
@@ -79,6 +85,50 @@ export const useAuthStore = defineStore('auth', {
             }
 
             navigateTo('/account/login')
+        },
+
+        /* ----------------------------------------------------
+         * Public auth requests (no token required)
+         * -------------------------------------------------- */
+        async signUp(form: SignUpFormData) {
+            const config = useRuntimeConfig()
+
+            return await $fetch(
+                `${config.public.baseURL}/api/v1/user/`,
+                {
+                    method: 'POST',
+                    body: { ...form },
+                }
+            )
+        },
+
+        async resetPassword(email: string) {
+            const config = useRuntimeConfig()
+
+            return await $fetch(
+                `${config.public.baseURL}/api/v1/auth/users/reset_password/`,
+                {
+                    method: 'POST',
+                    body: { email },
+                }
+            )
+        },
+
+        async resetPasswordConfirm(uid: string, token: string, newPassword: string, reNewPassword: string) {
+            const config = useRuntimeConfig()
+
+            return await $fetch(
+                `${config.public.baseURL}/api/v1/auth/users/reset_password_confirm/`,
+                {
+                    method: 'POST',
+                    body: {
+                        uid,
+                        token,
+                        new_password: newPassword,
+                        re_new_password: reNewPassword,
+                    },
+                }
+            )
         },
 
         /* ----------------------------------------------------

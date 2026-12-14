@@ -1,0 +1,6 @@
+Cher administrateur,
+
+Une demande d'inscription est en attente sur le site {{ site_url }} pour l'utilisateur {{ name }}.
+Veuillez cliquer sur le lien suivant pour valider cette inscription :
+
+{{ url }}

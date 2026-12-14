@@ -78,50 +78,6 @@ msgstr ""
 msgid "users"
 msgstr ""
 
-#: users/signals.py:18
-msgid "confirm_email.mail.subject"
-msgstr ""
-
-#: users/signals.py:19
-msgid "confirm_email.mail.message"
-msgstr ""
-"Email Verification for your new accountHi {name},\n"
-"\n"
-"You asked for a registration on {url}.\n"
-"Please click the link below to verify your email address :\n"
-"\n"
-"{url}/account/check_email?token={token}"
-
-#: users/signals.py:32
-msgid "welcome.mail.subject"
-msgstr ""
-
-#: users/signals.py:33
-msgid "welcome.mail.message"
-msgstr ""
-"Hi {name},\n"
-"\n"
-"You asked for a registration on {url}.\n"
-"Please click the link below to verify your email address :\n"
-"\n"
-"{url}/account/check_email?token={token}"
-
-#: users/signals.py:55
-msgid "subscription.mail.subject"
-msgstr ""
-
-#: users/signals.py:56
-#, fuzzy
-#| msgid "welcome.mail.message"
-msgid "subscription.mail.message"
-msgstr ""
-"Dear Administrator,\n"
-"\n"
-"You have a pending subscription request on the site {url} for user {name}.\n"
-"Please click the following link to validate this subscription:\n"
-"\n"
-"{url}/account/activate?token={token}"
-
 #: users/views.py:72
 msgid "Email successfully verified"
 msgstr ""

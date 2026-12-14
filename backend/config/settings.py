@@ -68,7 +68,6 @@ if DEV:
         "django_extensions",
         "fixture_magic",
         "drf_yasg",
-        "drf_typescript_generator",
     ]
 
 if DEBUG:
@@ -215,10 +214,29 @@ SIMPLE_JWT = {
     "ROTATE_REFRESH_TOKENS": True,
 }
 
+SITE_URL = config(
+    "SITE_URL",
+    default=(
+        CORS_ALLOWED_ORIGINS[0]
+        if CORS_ALLOWED_ORIGINS
+        else "http://localhost:8000"
+    ),
+)
+
+# Liens vers le frontend utilisés dans les emails du flow custom
+# (inscription / activation de compte). Le placeholder {token} est
+# rempli par .format(token=...) dans users/signals.py.
+CHECK_EMAIL_URL = f"{SITE_URL}/account/check_email?token={{token}}"
+ACTIVATE_ACCOUNT_URL = f"{SITE_URL}/account/activate?token={{token}}"
+
 DJOSER = {
-    "PASSWORD_RESET_CONFIRM_URL": "#/password/reset/confirm/{uid}/{token}",
-    "USERNAME_RESET_CONFIRM_URL": "#/username/reset/confirm/{uid}/{token}",
-    "ACTIVATION_URL": "#/activate/{uid}/{token}",
+    "PASSWORD_RESET_CONFIRM_URL": (
+        f"{SITE_URL}/password/reset/confirm/{{uid}}/{{token}}"
+    ),
+    "USERNAME_RESET_CONFIRM_URL": (
+        f"{SITE_URL}/username/reset/confirm/{{uid}}/{{token}}"
+    ),
+    "ACTIVATION_URL": f"{SITE_URL}/#/activate/{{uid}}/{{token}}",
     "SEND_ACTIVATION_EMAIL": True,
     "SERIALIZERS": {
         "current_user": "users.serializers.UserSimpleSerializer",
@@ -271,10 +289,6 @@ EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 EMAIL_SUBJECT_PREFIX = config("EMAIL_SUBJECT_PREFIX", default="dbChiroWeb")
 DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
 SERVER_EMAIL = config("SERVER_EMAIL", default=EMAIL_HOST_USER)
-
-SITE_URL = config(
-    "SITE_URL", default=(CORS_ALLOWED_ORIGINS[0] or "http://localhost:8000")
-)
 
 if DEBUG:
     import socket  # only if you haven't already imported this

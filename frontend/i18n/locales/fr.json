@@ -63,7 +63,10 @@
     "checkEmail": "Vérification de votre email",
     "invalidEmail": "Email invalide",
     "resetPassword": "Renouveller mon mot de passe",
-    "resetPasswordRequestSent": "Votre demande de réinitialisation de mot de passe a été envoyée"
+    "resetPasswordRequestSent": "Votre demande de réinitialisation de mot de passe a été envoyée",
+    "setNewPassword": "Définir un nouveau mot de passe",
+    "confirmNewPassword": "Confirmer le nouveau mot de passe",
+    "passwordResetSuccess": "Votre mot de passe a été modifié avec succès, vous pouvez vous connecter"
   },
   "nav": {
     "application": "Application",

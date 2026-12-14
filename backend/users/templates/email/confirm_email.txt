@@ -1,0 +1,6 @@
+Bonjour {{ name }},
+
+Vous avez demandé une inscription sur le site {{ site_url }}.
+Veuillez cliquer sur le lien suivant pour confirmer votre adresse email :
+
+{{ url }}
