@@ -13,6 +13,17 @@ services:
       dockerfile: ./Dockerfile
     env_file:
       - .env
+    environment:
+      - EMAIL_HOST=mailcatcher
+      - EMAIL_PORT=1025
+      - EMAIL_USE_TLS=false
+      - EMAIL_USE_SSL=false
+      - EMAIL_HOST_USER=
+      - EMAIL_HOST_PASSWORD=
+      - DEFAULT_FROM_EMAIL=avicable@localhost
+      - SERVER_EMAIL=avicable@localhost
+    depends_on:
+      - mailcatcher
     ports:
       - 8000:8000
     volumes:
@@ -26,6 +37,18 @@ services:
         "runserver",
         "0.0.0.0:8000"
       ]
+    develop:
+      watch:
+        - action: sync
+          path: ./backend
+          target: /app
+          ignore:
+            - uploads
+            - __pycache__
+        - action: rebuild
+          path: ./backend/pyproject.toml
+        - action: rebuild
+          path: ./backend/poetry.lock
 
   frontend:
     image: frontend
@@ -41,6 +64,22 @@ services:
     volumes:
       - ./frontend:/app
     command: [ "npm", "run", "dev" ]
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend
+          target: /app
+          ignore:
+            - node_modules
+        - action: rebuild
+          path: ./frontend/package.json
+        - action: rebuild
+          path: ./frontend/package-lock.json
+
+  mailcatcher:
+    image: sj26/mailcatcher
+    ports:
+      - 1080:1080
 
 # Volumes used for persistent data
 volumes:
