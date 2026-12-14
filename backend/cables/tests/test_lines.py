@@ -10,15 +10,18 @@ from commons.tests.tests_commons import createTestUser, logTestUser
 
 
 class LineAnonymousAuthenticationTestCase(TestCase):
-    """Class to test authentication/permission scheme for Segment and anonymous user.
+    """Class to test authentication/permission scheme for Segment and
+    anonymous user.
 
     Include tests for user trying to log-in with wrong password
     """
 
     # fixture includes:
-    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas, 2 SensitiveAreas, 2 media
+    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas,
+    #   2 SensitiveAreas, 2 media
     # (pictures), 2 mortality cases
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = [
         "commons/tests/fixtures/test_nomenclatures.xml",
         "commons/tests/fixtures/test_cables.xml",
@@ -78,12 +81,15 @@ class LineAnonymousAuthenticationTestCase(TestCase):
 
 
 class LineUnauthorizedAuthenticationTestCase(TestCase):
-    """Class to test authentication/permission scheme for Lines and unauthorized user."""
+    """Class to test authentication/permission scheme for Lines and
+    unauthorized user."""
 
     # fixture includes:
-    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas, 2 SensitiveAreas, 2 media
+    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas,
+    #   2 SensitiveAreas, 2 media
     # (pictures), 2 mortality cases
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = [
         "commons/tests/fixtures/test_nomenclatures.xml",
         "commons/tests/fixtures/test_cables.xml",

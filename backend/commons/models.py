@@ -13,7 +13,8 @@ class BaseModel(
 ):  # base class should subclass 'django.db.models.Model'
     """Common shared base model with metadata fields
 
-    Abstract class: all objects from classes extending this class will have references and timestamp of who create it and who updated it last tiem.
+    Abstract class: all objects from classes extending this class will have
+    references and timestamp of who create it and who updated it last tiem.
     """
 
     timestamp_create = models.DateTimeField(auto_now_add=True, editable=False)

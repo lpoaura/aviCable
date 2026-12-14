@@ -40,7 +40,7 @@ const color = computed<string>(() => {
         'green' : 'yellow')
   }
   // TODO: Si on a un risque faible, alors on met en gris
-  
+
   // sinon
   return 'red'
 })

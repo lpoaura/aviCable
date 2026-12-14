@@ -7,7 +7,8 @@ from commons.tests.tests_commons import createTestUser, logTestUser
 class SensitiveAreaAuthorizedAuthenticationTestCase(TestCase):
     """Class to test sensitive_area module"""
 
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = ["commons/tests/fixtures/test_nomenclatures.xml"]
 
     def setUp(self):

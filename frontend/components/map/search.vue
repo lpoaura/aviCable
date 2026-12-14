@@ -198,7 +198,7 @@ const validOtherNetworksLayers = computed(() => {
 const infrastructurePopupContent = (feature: CablesFeature) => `
   <div>
     <h2>
-      <span class="mdi ${feature.geometry.type === 'Point' ? 'mdi-transmission-tower' : 'mdi-cable-data'}"> <span class="text-disabled">${feature.properties?.id}</span> • 
+      <span class="mdi ${feature.geometry.type === 'Point' ? 'mdi-transmission-tower' : 'mdi-cable-data'}"> <span class="text-disabled">${feature.properties?.id}</span> •
         </span><span id="routerLink" style="cursor: pointer">${feature.geometry.type === 'Point' ? 'Poteau' : 'Tronçon'}
           ${feature.properties?.network_type?.code} </span>
     </h2>

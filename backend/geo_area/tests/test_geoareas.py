@@ -10,15 +10,18 @@ from geo_area.models import GeoArea
 
 
 class GeoAreaAnonymousAuthenticationTestCase(TestCase):
-    """Class to test authentication/permission scheme for GeoArea and anonymous user.
+    """Class to test authentication/permission scheme for GeoArea and
+    anonymous user.
 
     Include tests for user trying to log-in with wrong password
     """
 
     # fixture includes:
-    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas, 2 SensitiveAreas, 2 media
+    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas,
+    #   2 SensitiveAreas, 2 media
     # (pictures), 2 mortality cases
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = [
         "commons/tests/fixtures/test_nomenclatures.xml",
         "commons/tests/fixtures/test_geo_area.xml",
@@ -72,12 +75,15 @@ class GeoAreaAnonymousAuthenticationTestCase(TestCase):
 
 
 class GeoAreaUnauthorizedAuthenticationTestCase(TestCase):
-    """Class to test authentication/permission scheme for Geoarea and unauthorized user."""
+    """Class to test authentication/permission scheme for Geoarea and
+    unauthorized user."""
 
     # fixture includes:
-    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas, 2 SensitiveAreas, 2 media
+    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas,
+    #   2 SensitiveAreas, 2 media
     # (pictures), 2 mortality cases
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = [
         "commons/tests/fixtures/test_nomenclatures.xml",
         "commons/tests/fixtures/test_geo_area.xml",
@@ -119,7 +125,8 @@ class GeoAreaUnauthorizedAuthenticationTestCase(TestCase):
 class GeoAreaAuthorizedAuthenticationTestCase(TestCase):
     """Class to test get methods for GeoArea"""
 
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = ["commons/tests/fixtures/test_nomenclatures.xml"]
 
     def setUp(self):
@@ -135,8 +142,8 @@ class GeoAreaAuthorizedAuthenticationTestCase(TestCase):
             .filter(type__mnemonic="geoarea_type")[0]
             .id
         )
-        # create 2 GeoArea (no request as post method was not implemented: not to be created by
-        # users but directly from DB)
+        # create 2 GeoArea (no request as post method was not implemented:
+        # not to be created by users but directly from DB)
         ga = GeoArea.objects.create(
             type_id=ga_type,
             name="Geo Area 1",

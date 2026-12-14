@@ -3,16 +3,20 @@ import random
 import string
 from uuid import uuid4
 
-from commons.models import BaseModel
 from django.conf import settings
-from django.contrib.auth.models import (AbstractUser, PermissionsMixin,
-                                        UserManager)
+from django.contrib.auth.models import (
+    AbstractUser,
+    PermissionsMixin,
+    UserManager,
+)
 
 # Create your models here.
 from django.core.validators import RegexValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from sinp_nomenclatures.models import Nomenclature
+
+from commons.models import BaseModel
 
 logger = logging.getLogger(__name__)
 
@@ -119,13 +123,13 @@ class User(BaseModel, AbstractUser, PermissionsMixin):
         related_name="areas",
         verbose_name=_("Geographical area of intervention"),
         help_text=_(
-            "The geographical area in which the user will be working? To validate registrations, user MUST also be in 'manage_registration' group)?"
+            "The geographical area in which the user will be working? "
+            "To validate registrations, user MUST also be in "
+            "'manage_registration' group)?"
         ),
     )
     registration_token = models.CharField(
-        max_length=250,
-        blank=True,
-        null=True
+        max_length=250, blank=True, null=True
     )
     email_verified = models.BooleanField(default=False)
 
@@ -149,8 +153,8 @@ class User(BaseModel, AbstractUser, PermissionsMixin):
         self.last_name = self.last_name.upper()
         if not self.registration_token:
             self.registration_token = "".join(
-            random.choices(string.ascii_letters + string.digits, k=64)
-        )
+                random.choices(string.ascii_letters + string.digits, k=64)
+            )
         super().save(*args, **kwargs)
 
     @property
@@ -160,5 +164,3 @@ class User(BaseModel, AbstractUser, PermissionsMixin):
         """
         full_name = f"{self.first_name} {self.last_name}"
         return full_name.strip()
-
-

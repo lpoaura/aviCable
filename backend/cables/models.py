@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""These application models are using nomenclature Items 'cf. sinp_nomenclatures' module
+"""These application models are using nomenclature Items
+'cf. sinp_nomenclatures' module
 
-    Item works like dictionnary term used to configure related application. Each Item is related to a Type, itself related to a Source. An application can authorize for a specific field to complete it with list of all Item terms with a defined Type (selected by Type mnemonic field). This allows to set up authorized entries for these field through database entries, not through hardcoded way,making application more flexible and more maintanable.
+Item works like dictionnary term used to configure related application.
+Each Item is related to a Type, itself related to a Source. An application
+can authorize for a specific field to complete it with list of all Item
+terms with a defined Type (selected by Type mnemonic field). This allows
+to set up authorized entries for these field through database entries,
+not through hardcoded way, making application more flexible and more
+maintanable.
 """
+
 import datetime
 from uuid import uuid4
 
@@ -22,11 +30,15 @@ NEUTRALIZATION = (("partial", _("Partial")), ("full", _("Full")))
 
 
 class Infrastructure(BaseModel, PolymorphicModel):
-    """Common shared infrastructure model with metadata fields, inheriting from BaseModel and PolymorphicModel
+    """Common shared infrastructure model with metadata fields,
+    inheriting from BaseModel and PolymorphicModel
 
-    This model define generic information relative to an infrastructure such as electrical pole/pylon or power line segment.
-    Model defined as PolymorphicModel: all specific infrastructures classes (e.g. Point, Line) will inherit from this class.
-    uuid is a unique identifier (not primary key). It can be used as data identifier in case of
+    This model define generic information relative to an infrastructure
+    such as electrical pole/pylon or power line segment.
+    Model defined as PolymorphicModel: all specific infrastructures classes
+    (e.g. Point, Line) will inherit from this class.
+    uuid is a unique identifier (not primary key). It can be used as data
+    identifier in case of
     data gathered from various origin (e.g. populating data from various DB)
     """
 
@@ -85,7 +97,7 @@ class Line(Infrastructure):
 
     def __str__(self):
         return f"Line {self.pk}"
-    
+
     @property
     def length(self):
         if not self.geom:
@@ -98,9 +110,12 @@ class Line(Infrastructure):
 class Action(BaseModel):
     """Common shared Action model inheriting from BaseModel
 
-    This model define generic information relative to an action on an infrastructure such as diagnosis or operation.
-    Model defined as PolymorphicModel: all specific actions classes (e.g. Diagnosis, Operation) will inherit from this class.
-    uuid is a unique identifier (not primary key). It can be used as data identifier in case of
+    This model define generic information relative to an action on an
+    infrastructure such as diagnosis or operation.
+    Model defined as PolymorphicModel: all specific actions classes
+    (e.g. Diagnosis, Operation) will inherit from this class.
+    uuid is a unique identifier (not primary key). It can be used as data
+    identifier in case of
     data gathered from various origin (e.g. populating data from various DB)
     """
 
@@ -115,7 +130,8 @@ class Action(BaseModel):
     remark = models.TextField(_("Remarks"), blank=True, null=True)
 
     # Field usefull for child (Diagnosis or Operation) creation
-    # If Diagnosis or Operation already exists for the infrastructure, the new item received True # as last record, and old ones receive False.
+    # If Diagnosis or Operation already exists for the infrastructure,
+    # the new item received True # as last record, and old ones receive False.
     last = models.BooleanField(
         _("Last record"),
         default=True,
@@ -129,7 +145,10 @@ class Action(BaseModel):
 class Diagnosis(Action):
     """Diagnosis model inheriting ActionModel
 
-    Stand for a description of an infrastructure. Severa description may exist for the same infrastructure, with informations updated (at the occasion of new diagnosis). This allow to maintain an history of infrastructure diagnosis.
+    Stand for a description of an infrastructure. Severa description may
+    exist for the same infrastructure, with informations updated (at the
+    occasion of new diagnosis). This allow to maintain an history of
+    infrastructure diagnosis.
     """
 
     infrastructure = models.ForeignKey(
@@ -163,14 +182,8 @@ class Diagnosis(Action):
         _("Change arming"),
         default=False,
     )
-    visibility_advice = models.BooleanField(
-        _("Make visible"),
-        default=False
-    )
-    burial_advice = models.BooleanField(
-        _("To bury"),
-        default=False
-    )
+    visibility_advice = models.BooleanField(_("Make visible"), default=False)
+    burial_advice = models.BooleanField(_("To bury"), default=False)
     technical_proposal = models.TextField(
         _("Technical proposal"), blank=True, null=True
     )

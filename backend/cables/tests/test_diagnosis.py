@@ -8,15 +8,18 @@ from media.models import Media
 
 
 class DiagnosiAnonymousAuthenticationTestCase(TestCase):
-    """Class to test authentication/permission scheme for Diagnosis and anonymous user.
+    """Class to test authentication/permission scheme for Diagnosis and
+    anonymous user.
 
     Include tests for user trying to log-in with wrong password
     """
 
     # fixture includes:
-    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas, 2 SensitiveAreas, 2 media
+    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas,
+    #   2 SensitiveAreas, 2 media
     # (pictures), 2 mortality cases
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = [
         "commons/tests/fixtures/test_nomenclatures.xml",
         "commons/tests/fixtures/test_cables.xml",
@@ -84,12 +87,15 @@ class DiagnosiAnonymousAuthenticationTestCase(TestCase):
 
 
 class DiagnosisUnauthorizedAuthenticationTestCase(TestCase):
-    """Class to test authentication/permission scheme for Diagnosis and unauthorized user."""
+    """Class to test authentication/permission scheme for Diagnosis and
+    unauthorized user."""
 
     # fixture includes:
-    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas, 2 SensitiveAreas, 2 media
+    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas,
+    #   2 SensitiveAreas, 2 media
     # (pictures), 2 mortality cases
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = [
         "commons/tests/fixtures/test_nomenclatures.xml",
         "commons/tests/fixtures/test_cables.xml",
@@ -142,7 +148,8 @@ class CreatePointDiagnosisTestCase(TestCase):
     """Class to test creation of Diagnosis related to Point infrastructure.
     This test case mainly focuses on automatic following specific function:
     When first Diagnosis is created from an infrastructure, it has last=True.
-    When another one is created for this same infrastructure, the old one is set with last=False and the new one with last=True
+    When another one is created for this same infrastructure, the old one is
+    set with last=False and the new one with last=True
 
     Require creation and consultation of various elements
     """
@@ -163,7 +170,9 @@ class CreatePointDiagnosisTestCase(TestCase):
         self.authentified_client = logTestUser("user", "password")
 
         # Gather data from DB to create Diagnosis
-        network_type_id = Nomenclature.objects.filter(type__mnemonic="network_type")[0].id
+        network_type_id = Nomenclature.objects.filter(
+            type__mnemonic="network_type"
+        )[0].id
         self.risk_id = Nomenclature.objects.filter(
             type__mnemonic="risk_level"
         )[0].id
@@ -237,7 +246,7 @@ class CreatePointDiagnosisTestCase(TestCase):
         first = Diagnosis.objects.get(id=first_id)
         self.assertFalse(first.last)
 
-    def test_create_2_Diags_containing_PoleTypes_and_Media_with_last_TRUE_for_newer_FALSE_for_older(
+    def test_create_2_Diags_with_PoleTypes_Media_last_TRUE_newer_FALSE_older(
         self,
     ):
         data = {
@@ -259,10 +268,12 @@ class CreatePointDiagnosisTestCase(TestCase):
         first = resp.json()
         first_id = first["id"]
         self.assertTrue(first["last"])
-        # Gather id of pole type list from created diagnosis and compare to self.poletypeIdList
+        # Gather id of pole type list from created diagnosis and compare
+        # to self.poletypeIdList
         poleType_check = [poleType["id"] for poleType in first["arming"]]
         self.assertListEqual(self.poletypeIdList, poleType_check)
-        # Gather id of media list from created diagnosis and compare to self.mediaIdList
+        # Gather id of media list from created diagnosis and compare to
+        # self.mediaIdList
         media_check = [media["id"] for media in first["media"]]
         self.assertListEqual(self.mediaIdList, media_check)
         # created new Diagnosis on same infrastructure
@@ -277,7 +288,7 @@ class CreatePointDiagnosisTestCase(TestCase):
         first = Diagnosis.objects.get(id=first_id)
         self.assertFalse(first.last)
 
-    def test_create_third_Diag_and_2_first_with_last_TRUE___should_not_occure___(
+    def test_create_third_Diag_2_first_last_TRUE_should_not_occure(
         self,
     ):
         data = {
@@ -330,7 +341,8 @@ class CreateLineDiagnosisTestCase(TestCase):
     """Class to test creation of Diagnosis related to Line infrastructure.
     This test case mainly focuses on automatic following specific function:
     When first Diagnosis is created from an infrastructure, it has last=True.
-    When another one is created for this same infrastructure, the old one is set with last=False and the new one with last=True
+    When another one is created for this same infrastructure, the old one is
+    set with last=False and the new one with last=True
 
     Require creation and consultation of various elements
     """
@@ -351,7 +363,9 @@ class CreateLineDiagnosisTestCase(TestCase):
         self.authentified_client = logTestUser("user", "password")
 
         # Gather data from DB to create Diagnosis
-        network_type_id = Nomenclature.objects.filter(type__mnemonic="network_type")[0].id
+        network_type_id = Nomenclature.objects.filter(
+            type__mnemonic="network_type"
+        )[0].id
         self.risk_id = Nomenclature.objects.filter(
             type__mnemonic="risk_level"
         )[0].id
@@ -423,7 +437,7 @@ class CreateLineDiagnosisTestCase(TestCase):
         first = Diagnosis.objects.get(id=first_id)
         self.assertFalse(first.last)
 
-    def test_create_2_Diags_containing_Media_with_last_TRUE_for_newer_FALSE_for_older(
+    def test_create_2_Diags_with_Media_last_TRUE_newer_FALSE_older(
         self,
     ):
         data = {
@@ -445,7 +459,8 @@ class CreateLineDiagnosisTestCase(TestCase):
         first = resp.json()
         first_id = first["id"]
         self.assertTrue(first["last"])
-        # Gather id of media list from created diagnosis and compare to self.mediaIdList
+        # Gather id of media list from created diagnosis and compare to
+        # self.mediaIdList
         media_check = [media["id"] for media in first["media"]]
         self.assertListEqual(self.mediaIdList, media_check)
         # created new Diagnosis on same infrastructure
@@ -460,7 +475,7 @@ class CreateLineDiagnosisTestCase(TestCase):
         first = Diagnosis.objects.get(id=first_id)
         self.assertFalse(first.last)
 
-    def test_create_third_Diag_and_2_first_with_last_TRUE___should_not_occur___(
+    def test_create_third_Diag_2_first_last_TRUE_should_not_occur(
         self,
     ):
         data = {

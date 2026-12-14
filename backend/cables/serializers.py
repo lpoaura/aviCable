@@ -126,16 +126,26 @@ class DiagnosisSerializer(ModelSerializer):
 
         """Overriden create method for Diagnosis
 
-        This method was overidden to implement a customized behaviour specific to application structure.
-        New Diagnosis related to an Infrastructure (Point or Line) is created with field "last=True". That means it is current state of diagnosis for the Infrastructure.
-        In case of new Diagnosis on same Infrastructure, the new one is created with "last=True" as current one. Older ones (should be exactly 1) then become "last=False" due to this method.
-        APIException is raised if there is not exactly 1 Diagnosis with "last=True". If issue occures, Diagnostic is deleted (if it was created), previous current Diagnosis is set to last=True and an APIException is raised.
+        This method was overidden to implement a customized behaviour
+        specific to application structure.
+        New Diagnosis related to an Infrastructure (Point or Line) is created
+        with field "last=True". That means it is current state of diagnosis
+        for the Infrastructure.
+        In case of new Diagnosis on same Infrastructure, the new one is created
+        with "last=True" as current one. Older ones (should be exactly 1)
+        then become "last=False" due to this method.
+        APIException is raised if there is not exactly 1 Diagnosis with
+        "last=True". If issue occures, Diagnostic is deleted (if it was
+        created), previous current Diagnosis is set to last=True and an
+        APIException is raised.
 
         Arguments:
             validated_data {dict} -- contains data for new Diagnosis creation
 
         Raises:
-            APIException -- In case of issue with create process. If process fails, any new object created will be deleted before raising new APIException
+            APIException -- In case of issue with create process. If process
+            fails, any new object created will be deleted before raising new
+            APIException
 
         Returns:
             {Diagnosis} -- returns new Diagnosis object
@@ -179,7 +189,9 @@ class EquipmentSerializer(ModelSerializer):
     def __init__(self, *args, **kwargs):
         super(EquipmentSerializer, self).__init__(*args, **kwargs)
         if self.instance:
-            self.fields["id"].required = (
+            self.fields[
+                "id"
+            ].required = (
                 False  # Make id field not required for existing instances
             )
 
@@ -235,16 +247,26 @@ class OperationSerializer(ModelSerializer):
 
         """Overriden create method for Operation
 
-        This method was overidden to implement a customized behaviour specific to application structure.
-        New Operation related to an Infrastructure (Point or Line) is created with field "last=True". That means it is current state of diagnosis for the Infrastructure.
-        In case of new Diagnosis on same Infrastructure, the new one is created with "last=True" as current one. Older ones (should be exactly 1) then become "last=False" due to this method.
-        APIException is raised if there is not exactly 1 Operation with "last=True". If issue occures, Operation is deleted (if it was created), previous current Operation is set to last=True and an APIException is raised.
+        This method was overidden to implement a customized behaviour
+        specific to application structure.
+        New Operation related to an Infrastructure (Point or Line) is created
+        with field "last=True". That means it is current state of diagnosis
+        for the Infrastructure.
+        In case of new Diagnosis on same Infrastructure, the new one is created
+        with "last=True" as current one. Older ones (should be exactly 1)
+        then become "last=False" due to this method.
+        APIException is raised if there is not exactly 1 Operation with
+        "last=True". If issue occures, Operation is deleted (if it was
+        created), previous current Operation is set to last=True and an
+        APIException is raised.
 
         Arguments:
             validated_data {dict} -- contains data for new Operation creation
 
         Raises:
-            APIException -- In case of issue with create process. If process fails, any new object created will be deleted before raising new APIException
+            APIException -- In case of issue with create process. If process
+            fails, any new object created will be deleted before raising new
+            APIException
 
         Returns:
             {Operation} -- returns new Operation object
@@ -291,7 +313,8 @@ class BaseOperationSerializer(GeoFeatureModelSerializer):
             validated_data["geom"] = validated_data.infrastructure.geom
 
         logger.debug(
-            f"<BaseOperationSerializer.update> validated_data {validated_data}"
+            "<BaseOperationSerializer.update> "
+            f"validated_data {validated_data}"
         )
 
         equipments_list = validated_data.pop("equipments")
@@ -318,7 +341,8 @@ class BaseOperationSerializer(GeoFeatureModelSerializer):
             validated_data["geom"] = validated_data.get("infrastructure").geom
 
         logger.debug(
-            f"<BaseOperationSerializer.create> validated_data {validated_data}"
+            "<BaseOperationSerializer.create> "
+            f"validated_data {validated_data}"
         )
 
         equipments_list = validated_data.pop("equipments", [])
@@ -333,7 +357,8 @@ class BaseOperationSerializer(GeoFeatureModelSerializer):
             equipment = Equipment.objects.create(**equipment_data)
             equipments.append(equipment)
 
-        # Optionally, you can set the equipments to the point_operation if needed
+        # Optionally, you can set the equipments to the point_operation
+        # if needed
         operation.equipments.set(equipments)
         operation.media.set(media)
         Operation.objects.filter(
@@ -400,7 +425,9 @@ class OperationPolymorphicSerializer(
     """Serializer for Infrastructure taking into account polymorphism
 
     Used to serialize all data from infrastructures.
-    This allow handle specific data for classe inheriting from InfrastructureModel (e.g. Point, Line), as each object from inheriting classes are instances of InfrastructureModel.
+    This allow handle specific data for classe inheriting from
+    InfrastructureModel (e.g. Point, Line), as each object from inheriting
+    classes are instances of InfrastructureModel.
     Inherit from PolymorphicSerializer.
     """
 
@@ -441,7 +468,6 @@ class InfrastructureSerializer(ModelSerializer):
             "operations",
             "mortality",
         ]
-    
 
 
 class ActionPolymorphicSerializer(PolymorphicSerializer):
@@ -474,7 +500,8 @@ class InstrastructureAbstractSerializer(GeoFeatureModelSerializer):
         infrst = self.Meta.model.objects.create(**validated_data)
 
         try:
-            # get lists of GeoArea and Sensitive_Area that intersect with Line location
+            # get lists of GeoArea and Sensitive_Area that intersect with
+            # Line location
             geoareas = GeoArea.objects.all().filter(
                 geom__intersects=infrst.geom
             )
@@ -489,7 +516,10 @@ class InstrastructureAbstractSerializer(GeoFeatureModelSerializer):
         except Exception:
             if infrst is not None:
                 infrst.delete()
-            msg = "Issue with attachment from new Line to sensitive/geo areas. No Line created."
+            msg = (
+                "Issue with attachment from new Line to sensitive/geo "
+                "areas. No Line created."
+            )
             logger.error(msg)
             raise APIException(msg)
 
@@ -532,19 +562,28 @@ class PointSerializer(InstrastructureAbstractSerializer):
         extra_kwargs = {
             "network_type_id": {"source": "network_type", "write_only": True},
             # "geo_area_id": {"source": "geo_area", "write_only": True},
-            # "sensitive_area_id": {"source": "sensitive_area", "write_only": True},
+            # "sensitive_area_id": {
+            #     "source": "sensitive_area",
+            #     "write_only": True,
+            # },
         }
 
         """ Overidden method to create Point
 
-        At Point creation, method search all GeoArea and all SensitiveArea that intersects with new Point coordinates, and set GeoArea id list to Point field geo_area (Infrastructure.geo_area) and SensitiveArea id list to Point field sensitive_area (Infrastructure.sensitive_area).
-        If issue occures for attachment with sensitive/geo areas, the Point is deleted (if it was created) and an APIException is raised.
+        At Point creation, method search all GeoArea and all SensitiveArea
+        that intersects with new Point coordinates, and set GeoArea id list
+        to Point field geo_area (Infrastructure.geo_area) and SensitiveArea
+        id list to Point field sensitive_area (Infrastructure.sensitive_area).
+        If issue occures for attachment with sensitive/geo areas, the Point
+        is deleted (if it was created) and an APIException is raised.
 
         Arguments:
             validated_data {dict} -- contains data for new Point creation
 
         Raises:
-            APIException -- In case of issue with create process. If process fails, any new object created will be deleted before raising new APIException
+            APIException -- In case of issue with create process. If process
+            fails, any new object created will be deleted before raising new
+            APIException
 
         Returns:
             {Point} -- returns new Point object
@@ -557,7 +596,6 @@ class LineSerializer(InstrastructureAbstractSerializer):
     Used to serialize all data from lines.
     inherit from GeoAreaSerializer as contains geo data.
     """
-
 
     # length = ReadOnlyField()
 
@@ -586,11 +624,11 @@ class LineSerializer(InstrastructureAbstractSerializer):
         extra_kwargs = {
             "network_type_id": {"source": "network_type", "write_only": True},
             # "geo_area_id": {"source": "geo_area", "write_only": True},
-            # "sensitive_area_id": {"source": "sensitive_area", "write_only": True},
+            # "sensitive_area_id": {
+            #     "source": "sensitive_area",
+            #     "write_only": True,
+            # },
         }
-
-
-
 
 
 class InfrastructurePolymorphicSerializer(
@@ -599,7 +637,9 @@ class InfrastructurePolymorphicSerializer(
     """Serializer for Infrastructure taking into account polymorphism
 
     Used to serialize all data from infrastructures.
-    This allow handle specific data for classe inheriting from InfrastructureModel (e.g. Point, Line), as each object from inheriting classes are instances of InfrastructureModel.
+    This allow handle specific data for classe inheriting from
+    InfrastructureModel (e.g. Point, Line), as each object from inheriting
+    classes are instances of InfrastructureModel.
     Inherit from PolymorphicSerializer.
     """
 
@@ -613,4 +653,3 @@ class InfrastructurePolymorphicSerializer(
         model = Infrastructure
         geo_field = "geom"
         fields = "__all__"
-

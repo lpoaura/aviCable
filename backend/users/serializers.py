@@ -44,17 +44,17 @@ class UserRegistrationSerializer(ModelSerializer):
             "id": {"read_only": True},
         }
 
-
     def create(self, validated_data):
         """Custom create account"""
-        username = validated_data.pop('username')
-        email = validated_data.pop('email')
-        password = validated_data.pop('password')
-        areas = validated_data.pop('areas')
-        user = UserModel.objects.create_user(username=username, email=email, password=password, **validated_data)
+        username = validated_data.pop("username")
+        email = validated_data.pop("email")
+        password = validated_data.pop("password")
+        areas = validated_data.pop("areas")
+        user = UserModel.objects.create_user(
+            username=username, email=email, password=password, **validated_data
+        )
         user.areas.set(areas)
         return user
-
 
     # def create(self, validated_data):
     #     user = UserModel(**validated_data)
@@ -62,9 +62,6 @@ class UserRegistrationSerializer(ModelSerializer):
     #     user.set_password(validated_data['password'])
     #     user.save()
     #     return user
-
-
-    
 
 
 class UserSimpleSerializer(ModelSerializer):

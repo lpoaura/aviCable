@@ -8,15 +8,18 @@ from media.models import Media
 
 
 class OperationsAnonymousAuthenticationTestCase(TestCase):
-    """Class to test authentication/permission scheme for Operation and anonymous user.
+    """Class to test authentication/permission scheme for Operation and
+    anonymous user.
 
     Include tests for user trying to log-in with wrong password
     """
 
     # fixture includes:
-    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas, 2 SensitiveAreas, 2
+    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas,
+    #   2 SensitiveAreas, 2 media
     # (pictures), 2 mortality cases
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = [
         "commons/tests/fixtures/test_nomenclatures.xml",
         "commons/tests/fixtures/test_cables.xml",
@@ -84,12 +87,15 @@ class OperationsAnonymousAuthenticationTestCase(TestCase):
 
 
 class OperationUnauthorizedAuthenticationTestCase(TestCase):
-    """Class to test authentication/permission scheme for Operation and unauthorized user."""
+    """Class to test authentication/permission scheme for Operation and
+    unauthorized user."""
 
     # fixture includes:
-    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas, 2 SensitiveAreas, 2
+    # - at least 2 points, 2 lines, 3 diagnosis, 3 operations, 2 GeoAreas,
+    #   2 SensitiveAreas, 2 media
     # (pictures), 2 mortality cases
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = [
         "commons/tests/fixtures/test_nomenclatures.xml",
         "commons/tests/fixtures/test_cables.xml",
@@ -142,7 +148,8 @@ class CreatePointOperationTestCase(TestCase):
     """Class to test creation of Diagnosis related to Point infrastructure.
     This test case mainly focuses on automatic following specific function:
     When first Diagnosis is created from an infrastructure, it has last=True.
-    When another one is created for this same infrastructure, the old one is set with last=False and the new one with last=True
+    When another one is created for this same infrastructure, the old one is
+    set with last=False and the new one with last=True
 
     Require creation and consultation of various elements
     """
@@ -240,7 +247,7 @@ class CreatePointOperationTestCase(TestCase):
         first = Operation.objects.get(id=first_id)
         self.assertFalse(first.last)
 
-    def test_create_2_Operation_containing_Media_with_last_TRUE_for_newer_FALSE_for_older(
+    def test_create_2_Operations_with_Media_last_TRUE_newer_FALSE_older(
         self,
     ):
         data = {
@@ -262,11 +269,13 @@ class CreatePointOperationTestCase(TestCase):
         first_id = first["id"]
         self.assertTrue(first["last"])
 
-        # Gather id of pole type list from created Operation and compare to self.poletypeIdList
+        # Gather id of pole type list from created Operation and compare
+        # to self.poletypeIdList
         eqmtType_check = [eqmtType["id"] for eqmtType in first["eqmt_type"]]
         self.assertListEqual(self.eqmtTypeIdList, eqmtType_check)
 
-        # Gather id of media list from created Operation and compare to self.mediaIdList
+        # Gather id of media list from created Operation and compare to
+        # self.mediaIdList
         media_check = [media["id"] for media in first["media"]]
         self.assertListEqual(self.mediaIdList, media_check)
 
@@ -297,7 +306,7 @@ class CreatePointOperationTestCase(TestCase):
         # check creation fail with statut code 400
         self.assertEqual(resp.status_code, 400)
 
-    def test_create_third_Operation_and_2_first_with_last_TRUE___should_not_occure___(
+    def test_create_third_Operation_2_first_last_TRUE_should_not_occure(
         self,
     ):
         data = {
@@ -344,7 +353,8 @@ class CreateLineOperationTestCase(TestCase):
     """Class to test creation of Operation related to Line infrastructure.
     This test case mainly focuses on automatic following specific function:
     When first Operation is created from an infrastructure, it has last=True.
-    When another one is created for this same infrastructure, the old one is set with last=False and the new one with last=True
+    When another one is created for this same infrastructure, the old one is
+    set with last=False and the new one with last=True
 
     Require creation and consultation of various elements
     """
@@ -444,7 +454,7 @@ class CreateLineOperationTestCase(TestCase):
         first = Operation.objects.get(id=first_id)
         self.assertFalse(first.last)
 
-    def test_create_2_Operation_containing_Media_with_last_TRUE_for_newer_FALSE_for_older(
+    def test_create_2_Operations_with_Media_last_TRUE_newer_FALSE_older(
         self,
     ):
         data = {
@@ -466,11 +476,13 @@ class CreateLineOperationTestCase(TestCase):
         first_id = first["id"]
         self.assertTrue(first["last"])
 
-        # Gather id of pole type list from created Operation and compare to self.poletypeIdList
+        # Gather id of pole type list from created Operation and compare
+        # to self.poletypeIdList
         eqmtType_check = [eqmtType["id"] for eqmtType in first["eqmt_type"]]
         self.assertListEqual(self.eqmtTypeIdList, eqmtType_check)
 
-        # Gather id of media list from created Operation and compare to self.mediaIdList
+        # Gather id of media list from created Operation and compare to
+        # self.mediaIdList
         media_check = [media["id"] for media in first["media"]]
         self.assertListEqual(self.mediaIdList, media_check)
 
@@ -500,7 +512,7 @@ class CreateLineOperationTestCase(TestCase):
         # check creation fail with statut code 400
         self.assertEqual(resp.status_code, 400)
 
-    def test_create_third_Operation_and_2_first_with_last_TRUE___should_not_occure___(
+    def test_create_third_Operation_2_first_last_TRUE_should_not_occure(
         self,
     ):
         data = {

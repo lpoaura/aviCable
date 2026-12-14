@@ -6,21 +6,21 @@
 ![Code style](https://img.shields.io/badge/code%20style-black-black)
 ![Licence](https://img.shields.io/badge/licence-AGPL--3.0-blue)
 
-L'application **aviCable** ("Avifaune & Cables") facilite la collecte de données sur la mortalité aviaire, 
-permet un suivi précis et à jour de l'état des lignes électriques, et aide à identifier les poteaux et lignes 
-électriques dangereux à travers la France. De plus, cette application fournit une assistance précieuse dans 
-la coordination des efforts de réduction des risques entre différents acteurs et inclut des rapports sur les 
-visites régulières, le diagnostic des lignes électriques et les détails des travaux de modernisation prévus 
+L'application **aviCable** ("Avifaune & Cables") facilite la collecte de données sur la mortalité aviaire,
+permet un suivi précis et à jour de l'état des lignes électriques, et aide à identifier les poteaux et lignes
+électriques dangereux à travers la France. De plus, cette application fournit une assistance précieuse dans
+la coordination des efforts de réduction des risques entre différents acteurs et inclut des rapports sur les
+visites régulières, le diagnostic des lignes électriques et les détails des travaux de modernisation prévus
 ou réalisés.
 
-L'application "Avifaune & Câbles" a été initialement développée par le Parc National de la Vanoise dans le 
-cadre de son accord avec Enedis et le département de la Savoie, puis étendue à la Haute-Savoie grâce au 
-projet LIFE Gyphelp en 2015. En 2016, cette initiative a été étendue à l'ensemble des Alpes du Nord avec la 
-participation de divers acteurs locaux, tels que des parcs nationaux, des parcs régionaux, des départements, 
+L'application "Avifaune & Câbles" a été initialement développée par le Parc National de la Vanoise dans le
+cadre de son accord avec Enedis et le département de la Savoie, puis étendue à la Haute-Savoie grâce au
+projet LIFE Gyphelp en 2015. En 2016, cette initiative a été étendue à l'ensemble des Alpes du Nord avec la
+participation de divers acteurs locaux, tels que des parcs nationaux, des parcs régionaux, des départements,
 la LPO locale (Ligue pour la Protection des Oiseaux), Enedis, etc.
 
-Étant donné la valeur ajoutée évidente d'un tel outil pour consolider les informations de plusieurs acteurs, 
-l'application a été intégrée dans notre projet et a depuis été développée et améliorée par notre partenaire 
+Étant donné la valeur ajoutée évidente d'un tel outil pour consolider les informations de plusieurs acteurs,
+l'application a été intégrée dans notre projet et a depuis été développée et améliorée par notre partenaire
 LPO Auvergne-Rhône-Alpes.
 
 ## Table des matières

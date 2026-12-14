@@ -10,8 +10,11 @@ from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet, ViewSet
 
 from .models import User
-from .serializers import (ActivateAccountSerializer, CustomUserSerializer,
-                          UserRegistrationSerializer)
+from .serializers import (
+    ActivateAccountSerializer,
+    CustomUserSerializer,
+    UserRegistrationSerializer,
+)
 
 
 class UserViewSet(ModelViewSet):
@@ -28,14 +31,23 @@ class UserViewSet(ModelViewSet):
     # return queryset
 
     def get_permission_classes(self):
-        if not self.request.user.is_authenticated and self.request.method == "POST":
+        if (
+            not self.request.user.is_authenticated
+            and self.request.method == "POST"
+        ):
             return [AllowAny]
         else:
             return [IsAuthenticated]
 
     def get_serializer_class(self):
-        print(f"<UserViewSet> User ({self.request.user.is_authenticated }) / Method ({self.request.method})")
-        if not self.request.user.is_authenticated and self.request.method == "POST":
+        print(
+            f"<UserViewSet> User ({self.request.user.is_authenticated }) "
+            f"/ Method ({self.request.method})"
+        )
+        if (
+            not self.request.user.is_authenticated
+            and self.request.method == "POST"
+        ):
             print("<UserViewSet> Choose UserRegistrationSerializer")
             return UserRegistrationSerializer
         return super().get_serializer_class()

@@ -17,7 +17,8 @@ class SensitiveArea(BaseModel):
 
     Describe a sensible area.
 
-    uuid is a unique identifier (not primary key). It can be used as data identifier in case of
+    uuid is a unique identifier (not primary key). It can be used as data
+    identifier in case of
     data gathered from various origin (e.g. populating data from various DB)
     """
 

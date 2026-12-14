@@ -1,15 +1,16 @@
 from django.urls import path
 
-from .views import InfrastructureViewSet  # ActionViewSet,
 from .views import (
     DiagnosisViewSet,
+    InfrastructureViewSet,  # ActionViewSet,
     LineViewSet,
     OperationViewSet,
     PointViewSet,
 )
 
 urlpatterns = [
-    # No create, update or delete on Infrastructure parent class: to be done on inherited classes
+    # No create, update or delete on Infrastructure parent class:
+    # to be done on inherited classes
     path(
         "infrastructures/",
         InfrastructureViewSet.as_view({"get": "list"}),
@@ -55,7 +56,8 @@ urlpatterns = [
         ),
         name="line_detail",
     ),
-    # No create, update or delete on Infrastructure parent class: to be done on inherited classes
+    # No create, update or delete on Infrastructure parent class:
+    # to be done on inherited classes
     # path(
     #     "actions/",
     #     ActionViewSet.as_view({"get": "list"}),

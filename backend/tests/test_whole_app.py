@@ -36,7 +36,8 @@ class Err404TestCase(TestCase):
 # class Err404TestCase(TestCase):
 #     """Class to test authentication/permission scheme from Django.
 
-#     This test is based on Pole as example. "isAuthenticated" and "DjangoModelPermissions" are used and tested.
+#     This test is based on Pole as example. "isAuthenticated" and
+#     "DjangoModelPermissions" are used and tested.
 #     """
 
 #     def setUp(self):

@@ -59,11 +59,6 @@ extend-exclude = [
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
 
-[tool.ruff.lint.isort]
-include-trailing-comma = true
-multi-line-output = 3
-profile = "black"
-
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"

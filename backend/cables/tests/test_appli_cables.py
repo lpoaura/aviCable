@@ -8,12 +8,15 @@ from geo_area.models import GeoArea
 
 class CreatePointAndLineTestCase(TestCase):
     """Class to test creation Point and Line.
-    This test case mainly focuses on automatic attachment of GeoAreas and SensitiveAreas that are geographically correlated with the infrastructures (Point/Line)
+    This test case mainly focuses on automatic attachment of GeoAreas and
+    SensitiveAreas that are geographically correlated with the
+    infrastructures (Point/Line)
 
     Require creation and consultation of various elements
     """
 
-    # - It contains needed sinp_nomenclature items (stand for dictionanry for specific data)
+    # - It contains needed sinp_nomenclature items (stand for dictionanry
+    #   for specific data)
     fixtures = ["commons/tests/fixtures/test_nomenclatures.xml"]
 
     def setUp(self):
@@ -54,8 +57,8 @@ class CreatePointAndLineTestCase(TestCase):
             .filter(type__mnemonic="geoarea_type")[0]
             .id
         )
-        # create 2 GeoArea (no request as post method was not implemented: not to be created by
-        # users but directly from DB)
+        # create 2 GeoArea (no request as post method was not implemented:
+        # not to be created by users but directly from DB)
         ga = GeoArea.objects.create(
             type_id=ga_type,
             name="Geo Area 1",

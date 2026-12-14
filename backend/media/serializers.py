@@ -18,7 +18,8 @@ class MediaSerializer(ModelSerializer):
             "remark",
         ]
 
-    # TODO: Set those functions after frontend will permit auth for formData posts
+    # TODO: Set those functions after frontend will permit auth for
+    # formData posts
     # def create(self, validated_data):
     #     user = self.context['request'].user
     #     validated_data['created_by'] = user

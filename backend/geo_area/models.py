@@ -7,16 +7,24 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from sinp_nomenclatures.models import Nomenclature
 
-"""These application models are using nomenclature Items 'cf. sinp_nomenclatures' module
+"""These application models are using nomenclature Items
+'cf. sinp_nomenclatures' module
 
-    Item works like dictionnary term used to configure related application. Each Item is related to a Type, itself related to a Source. An application can authorize for a specific field to complete it with list of all Item terms with a defined Type (selected by Type mnemonic field). This allows to set up authorized entries for these field through database entries, not through hardcoded way,making application more flexible and more maintanable.
+    Item works like dictionnary term used to configure related application.
+    Each Item is related to a Type, itself related to a Source. An
+    application can authorize for a specific field to complete it with
+    list of all Item terms with a defined Type (selected by Type mnemonic
+    field). This allows to set up authorized entries for these field
+    through database entries, not through hardcoded way, making application
+    more flexible and more maintanable.
     """
 
 
 class GeoArea(models.Model):
     """GeoArea model
 
-    Define a geographical area that can be administrative area (city, department, region, ...) or natural area (Natura2000, ZNIEF, ...)
+    Define a geographical area that can be administrative area (city,
+    department, region, ...) or natural area (Natura2000, ZNIEF, ...)
     """
 
     name = models.CharField(_("geo area name"), max_length=200)

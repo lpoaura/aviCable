@@ -96,4 +96,7 @@ class Mortality(BaseModel):
         verbose_name_plural = _("Mortality cases")
 
     def __str__(self):
-        return f"Mortality   : {self.species.vernacular_name} [{self.date:%d/%m/%Y}]"
+        return (
+            f"Mortality   : {self.species.vernacular_name} "
+            f"[{self.date:%d/%m/%Y}]"
+        )

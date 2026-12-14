@@ -6,7 +6,7 @@ export const getLocaleDateString = (date: Date): string => {
     });
 
     const parts = formatter.formatToParts(date);
-    
+
     const year = parts.find(part => part.type === 'year')?.value;
     const month = parts.find(part => part.type === 'month')?.value;
     const day = parts.find(part => part.type === 'day')?.value;

@@ -4,7 +4,6 @@ from django.db.models import Prefetch
 from rest_framework import viewsets
 from rest_framework.permissions import DjangoModelPermissions
 from rest_framework_gis.filters import InBBoxFilter
-from django.contrib.gis.db.models.functions import Length
 
 from geo_area.models import GeoArea
 
@@ -36,7 +35,9 @@ class InfrastructureViewSet(viewsets.ModelViewSet):
         .prefetch_related(
             Prefetch(
                 "areas",
-                queryset=GeoArea.objects.only("id", "code", "name", "type").prefetch_related('type__parents'),
+                queryset=GeoArea.objects.only(
+                    "id", "code", "name", "type"
+                ).prefetch_related("type__parents"),
             )
         )
         .prefetch_related("areas__type")

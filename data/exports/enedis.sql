@@ -7,7 +7,7 @@
  ogr2ogr -f GeoJSON supports.geojson PG:"service=XXX" exports.enedis_points -t_srs EPSG:4326
 
  */
- 
+
 CREATE SCHEMA IF NOT EXISTS exports;
 DROP VIEW IF EXISTS exports.enedis_lines;
 CREATE VIEW exports.enedis_lines AS
