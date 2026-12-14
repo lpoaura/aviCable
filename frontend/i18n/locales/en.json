@@ -5,6 +5,8 @@
     "cancel": "Cancel",
     "data": "Data",
     "signin": "Sign in",
+    "logout": "Sign out",
+    "notConnected": "Not connected",
     "id": "Id",
     "map": "Map",
     "remark": "Remarks",

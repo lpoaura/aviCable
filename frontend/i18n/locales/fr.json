@@ -39,6 +39,8 @@
     "delete": "Supprimer",
     "data": "Données",
     "signin": "Se connecter",
+    "logout": "Se déconnecter",
+    "notConnected": "Non connecté",
     "id": "Identifiant",
     "map": "Cartographie",
     "type": "Type",
