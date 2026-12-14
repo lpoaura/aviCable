@@ -163,7 +163,7 @@ export const useCablesStore = defineStore('cables', {
         bbox: bbox,
         //bbox: `${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`,
         format: "geojson",
-        size: "10000",
+        size: "5000",
       }
       const controller = new AbortController();
       this.controllers.add(controller);

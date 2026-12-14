@@ -1,6 +1,6 @@
 <template>
-  <l-map id="map" ref="searchMap" class="d-flex" :zoom="zoom" :center="center" @ready="hookUpDraw" @zoom="getBbox"
-    @moveend="getBbox">
+  <l-map id="map" ref="searchMap" class="d-flex" :zoom="zoom" :center="center" :prefer-canvas="true"
+    @ready="hookUpDraw" @zoom="getBbox" @moveend="getBbox">
     <template v-if="mapReady">
       <l-tile-layer v-for="baseLayer in baseLayers" :key="baseLayer.id" :name="baseLayer.name" :url="baseLayer.url"
         :visible="isBaseLayerVisible(baseLayer)" :attribution="baseLayer.attribution" :layer-type="baseLayer.layer_type" />
@@ -560,7 +560,9 @@ const handleBBox = debounce((bbox: BBox) => {
     const params = { in_bbox: bbox }
     cableStore.getAllInfrastructureData(params);
     mortalityStore.getMortalityData(params);
-    geoAreasStore.getMunicipalities(params);
+    if (isOverlayVisible('Communes', municipalitiesVisible.value)) {
+      geoAreasStore.getMunicipalities(params);
+    }
   } else {
     infstrDataLoadingStatus.value = false;
     infstrData.value = {};
@@ -570,8 +572,12 @@ const handleBBox = debounce((bbox: BBox) => {
   }
 
   if (zoom.value >= externalSourceDataZoomTreshold && mapObject.value) {
-    cableStore.getEnedisInfrastructure(reverseBBoxString(mapObject.value.getBounds()));
-    //cableStore.getRteInfrastructure(reverseBBoxString(mapObject.value.getBounds()));
+    if (isOverlayVisible('Réseau ENEDIS', false)) {
+      cableStore.getEnedisInfrastructure(reverseBBoxString(mapObject.value.getBounds()));
+    }
+    // if (isOverlayVisible('Réseau RTE', false)) {
+    //   cableStore.getRteInfrastructure(reverseBBoxString(mapObject.value.getBounds()));
+    // }
   } else {
     enedisInfrastructure.value = {} as NetworkFeatureCollection;
     //rteInfrastructure.value = {} as NetworkFeatureCollection;
@@ -600,6 +606,23 @@ const handleBBox = debounce((bbox: BBox) => {
 watch(bbox, (newVal, _oldVal) => {
   handleBBox(newVal);
 });
+
+// Recharge les communes quand la couche est activée
+watch(() => visibleOverlays.value['Communes'] ?? municipalitiesVisible.value, (visible) => {
+  if (visible) {
+    handleBBox(bbox.value)
+  }
+})
+
+// Recharge les réseaux externes quand leur couche est activée
+watch(
+  () => ['Réseau ENEDIS', 'Réseau RTE'].map((name) => visibleOverlays.value[name] ?? false),
+  (visibility, oldVisibility) => {
+    if (visibility.some((visible, i) => visible && !oldVisibility?.[i])) {
+      handleBBox(bbox.value)
+    }
+  }
+)
 
 
 watch(refreshData, (newVal, _oldVal) => {
