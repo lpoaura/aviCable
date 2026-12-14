@@ -4,7 +4,7 @@
 
       <v-card class="mx-auto pa-12 pb-8" elevation="0" rounded="lg">
 
-        <div class="text-subtitle-1 text-medium-emphasis">Reset password</div>
+        <div class="text-body-large text-medium-emphasis">Reset password</div>
 
         <v-text-field density="compact" placeholder="Email" prepend-inner-icon="mdi-account-outline" variant="outlined"
           v-model="reset.email" :rules="emailRules" @keyup.enter="userResetPassword" autofocus></v-text-field>

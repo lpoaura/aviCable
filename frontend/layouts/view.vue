@@ -1,6 +1,6 @@
 <template>
-  <v-container class="fill-height pa-0" fluid>
-    <v-row class="fill-height">
+  <v-container class="fill-height pa-0 d-flex align-center flex-wrap" fluid>
+    <v-row class="fill-height" gap="0">
       <v-col :cols="mobile ? 12 : 6" class="pr-0 pt-0 pb-0"
         :class="mobile ? (isSearchPage ? 'fill-height' : 'h-50') : ''">
         <slot name="map">

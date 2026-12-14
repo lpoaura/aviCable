@@ -1,7 +1,9 @@
 import { defineStore } from "pinia";
 
 export const useMapLayersStore = defineStore("mapLayers", {
-  state: () => ({ baseLayers: [] as BaseLayer[] }),
+  state: () => {
+    return { baseLayers: [] as BaseLayer[] };
+  },
   actions: {
     async getMapBaseLayers() {
       const baseLayers = await api.get<BaseLayer[]>("/api/v1/map-layers/baselayers/");

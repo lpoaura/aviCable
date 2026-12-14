@@ -4,23 +4,23 @@
         <v-form ref="signUpForm" v-model="formValid">
             <v-card class="mx-auto pa-12 pb-8" elevation="0" rounded="lg">
                 <h1><v-icon>mdi-account-plus</v-icon> {{ $t('auth.createAccount') }}</h1>
-                <div class="text-subtitle-1 text-medium-emphasis">{{ $t('auth.username') }}</div>
+                <div class="text-body-large text-medium-emphasis">{{ $t('auth.username') }}</div>
                 <v-text-field v-model="formValue.username" density="compact" :placeholder="$t('auth.username')"
                     prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="required" autofocus />
 
-                <div class="text-subtitle-1 text-medium-emphasis">{{ $t('auth.firstName') }}</div>
+                <div class="text-body-large text-medium-emphasis">{{ $t('auth.firstName') }}</div>
                 <v-text-field v-model="formValue.first_name" density="compact" :placeholder="$t('auth.firstName')"
                     prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="required" />
 
-                <div class="text-subtitle-1 text-medium-emphasis">{{ $t('auth.lastName') }}</div>
+                <div class="text-body-large text-medium-emphasis">{{ $t('auth.lastName') }}</div>
                 <v-text-field v-model="formValue.last_name" density="compact" :placeholder="$t('auth.lastName')"
                     prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="required" />
 
-                <div class="text-subtitle-1 text-medium-emphasis">{{ $t('auth.email') }}</div>
+                <div class="text-body-large text-medium-emphasis">{{ $t('auth.email') }}</div>
                 <v-text-field v-model="formValue.email" density="compact" :placeholder="$t('auth.email')"
                     prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="required" />
 
-                <div class="text-subtitle-1 text-medium-emphasis d-flex align-center justify-space-between">
+                <div class="text-body-large text-medium-emphasis d-flex align-center justify-space-between">
                     {{ $t('auth.password') }}
                 </div>
                 <v-text-field v-model="formValue.password" :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
@@ -29,7 +29,7 @@
                     @click:append-inner="visible = !visible" />
                 <v-progress-linear v-if="pwdStrength" v-model="pwdStrength.value" :color="pwdStrength.color" />
 
-                <div class="text-subtitle-1 text-medium-emphasis d-flex align-center justify-space-between">
+                <div class="text-body-large text-medium-emphasis d-flex align-center justify-space-between">
                     {{ $t('auth.confirmPassword') }}
                 </div>
                 <v-text-field v-model="confirmPassword" :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
@@ -37,7 +37,7 @@
                     prepend-inner-icon="mdi-lock-outline" variant="outlined" :rules="confirmPasswordRules" />
 
 
-                <div class="text-subtitle-1 text-medium-emphasis">{{ $t('auth.areasOfIntervention') }}</div>
+                <div class="text-body-large text-medium-emphasis">{{ $t('auth.areasOfIntervention') }}</div>
                 <v-autocomplete v-model="formValue.areas" chips :items="areas" item-title="label" item-value="id"
                     :rules="listRequired" hide-selected :label="$t('auth.areasOfIntervention')" multiple deletable-chips
                     variant="outlined" density="compact" clearable required />

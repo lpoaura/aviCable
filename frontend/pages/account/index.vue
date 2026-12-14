@@ -15,7 +15,7 @@ const loggedIn = computed(() => authStore.isAuthenticated)
   <v-container>
     <div v-if="loggedIn && authStore.userInfo">
       <div>{{ user.email }}</div>
-      <p class="text-h4 text--primary">
+      <p class="text-headline-large text--primary">
         {{ user.username }}
       </p>
       <p>{{ user.first_name }} {{ user.last_name }}</p>

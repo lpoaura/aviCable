@@ -16,11 +16,8 @@
   "devDependencies": {
     "@date-io/date-fns": "^3.2.0",
     "@geoman-io/leaflet-geoman-free": "^2.18.3",
-    "@invictus.codes/nuxt-vuetify": "^0.3.0",
     "@mdi/font": "^7.4.47",
-    "@nuxt/devtools": "^1.5.2",
-    "@nuxt/eslint": "^0.5.7",
-    "@nuxtjs/eslint-config": "^12.0.0",
+    "@nuxt/eslint": "~1.9.0",
     "@nuxtjs/i18n": "^10.2.1",
     "@pinia/nuxt": "^0.11.3",
     "@turf/buffer": "^7.1.0",
@@ -31,28 +28,24 @@
     "@vue-leaflet/vue-leaflet": "^0.10.1",
     "date-fns": "^3.6.0",
     "dayjs": "^1.11.19",
+    "eslint": "^9.39.0",
     "geojson": "^0.5.0",
     "jwt-decode": "^4.0.0",
     "leaflet": "^1.9.4",
     "leaflet-geosearch": "^4.0.0",
     "leaflet-search": "^4.0.0",
     "leaflet.locatecontrol": "^0.81.1",
-    "nuxt": "^3.21.0",
+    "nuxt": "~4.5.2",
     "pinia": "^3.0.4",
     "tslint": "^5.20.1",
-    "vuetify": "^3.7.6",
+    "vite-plugin-vuetify": "^2.1.2",
+    "vuetify": "^4.2.4",
     "zxcvbn": "^4.4.2"
   },
   "overrides": {
     "vue": "^3.5.11"
   },
-  "eslintConfig": {
-    "root": true,
-    "extends": [
-      "plugin:vue/vue3-recommended",
-      "@nuxtjs/eslint-config",
-      "plugin:vue/base",
-      "plugin:vuetify/base"
-    ]
+  "engines": {
+    "node": "^22.19.0 || ^24.11.0 || >=26.0.0"
   }
 }

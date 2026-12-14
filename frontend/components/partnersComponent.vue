@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <v-row id="partners" align="center" dense class="justify-center">
+    <v-row id="partners" density="compact" class="align-center justify-center">
       <v-col v-for="i in partners" :key="i.id" loading sm="4" md="3" lg="2" class="pa-3">
         <v-tooltip bottom>
           <template v-slot:activator="{ props }">

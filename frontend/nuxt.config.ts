@@ -1,11 +1,21 @@
+import vuetify from 'vite-plugin-vuetify'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  // Keep the existing source layout with Nuxt 4.
+  srcDir: '.',
+  experimental: {
+    defaults: {
+      // Map data is mutated in place (including nested feature properties).
+      useAsyncData: { deep: true },
+    },
+  },
   modules: ["@vite-pwa/nuxt", [
     "@pinia/nuxt",
     {
       autoImports: ["defineStore", "acceptHMRUpdate"],
     },
-  ], "@invictus.codes/nuxt-vuetify", "@nuxtjs/i18n", "@nuxt/eslint"],
+  ], "@nuxtjs/i18n", "@nuxt/eslint"],
   ssr: false,
   app: {
     head: {
@@ -55,25 +65,22 @@ export default defineNuxtConfig({
     },
   },
 
-  vuetify: {
-    /* vuetify options */
-    vuetifyOptions: {
-      // @TODO: list all vuetify options
-      date: {
-        adapter: 'vuetify' // 'vuetify' | 'date-fns' | 'moment' | 'luxon' | 'dayjs' | 'js-joda' | 'date-fns-jalali' | 'jalaali' | 'hijri' | 'custom'
-      }
-    },
-    moduleOptions: {
-      /* nuxt-vuetify module options */
-      treeshaking: true,
-      useIconCDN: true,
-      /* vite-plugin-vuetify options */
-      styles: true,
-      autoImport: true,
+  vite: {
+    plugins: [vuetify({ autoImport: true })],
+    optimizeDeps: {
+      // Keep overlays on the same stack in development (Vuetify 4).
+      include: [
+        'vuetify/components/VOverlay',
+        'vuetify/components/VDialog',
+        'vuetify/components/VMenu',
+        'vuetify/components/VSelect',
+        'vuetify/components/VTooltip',
+      ],
     },
   },
   css: [
-    "vuetify/lib/styles/main.css",
+    "vuetify/styles",
+    "~/assets/vuetify.css",
     "@mdi/font/css/materialdesignicons.min.css",
     "leaflet/dist/leaflet.css",
     "@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css",
@@ -101,6 +108,5 @@ export default defineNuxtConfig({
       baseURL: process.env.NUXT_PUBLIC_API_BASE || "http://localhost:8000",
     },
   },
-  http: {},
   compatibilityDate: "2024-07-15",
 });

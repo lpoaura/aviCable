@@ -1,6 +1,6 @@
 <template>
   <div class="text-right">
-    <v-snackbar v-model="snackbar" :timeout="timeout" multi-line :color="notificationStore.info?.type || 'info'"
+    <v-snackbar v-model="snackbar" :timeout="timeout" min-height="68" :color="notificationStore.info?.type || 'info'"
       :icon="`$${notificationStore.info?.type || 'info'}`">
       <v-icon>{{ `$${notificationStore.info?.type || 'info'}` }}</v-icon>
       {{ notificationStore.info?.msg || 'NO MESSAGE'}}

@@ -159,6 +159,7 @@ export const useCablesStore = defineStore('cables', {
       }
     },
     async getEnedisInfrastructure(bbox: string) {
+      // Monthly updated
       console.debug('bbox', bbox)
       const params = {
         bbox: bbox,

@@ -12,7 +12,7 @@
           <div @click="router.push(`/posts/${post.id}`)" class="pointer">
             <strong><small>{{ new Date(post.timestamp_create).toISOString().substr(0, 10) }}</small> {{ post.title
               }}</strong>
-            <div class="text-caption">
+            <div class="text-body-small">
               {{ post.intro }}
             </div>
           </div>

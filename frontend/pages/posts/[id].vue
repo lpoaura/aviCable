@@ -2,11 +2,11 @@
   <v-container id="post">
     <v-row>
       <v-col>
-        <h1 class="text-h2 mb--1">{{ post.title }}</h1>
-        <div class="text-caption mb-4">
+        <h1 class="text-display-large mb--1">{{ post.title }}</h1>
+        <div class="text-body-small mb-4">
           {{ new Date(post.timestamp_create).toString() }}
         </div>
-        <div class="text-h6 mb-4">{{ post.intro }}</div>
+        <div class="text-title-large mb-4">{{ post.intro }}</div>
         <div v-html="post.body"></div>
 
         <v-fab-transition>

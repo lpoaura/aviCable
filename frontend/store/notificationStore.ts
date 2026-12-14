@@ -8,7 +8,9 @@ import { defineStore } from "pinia";
 import type { NotificationInfo } from "~/types/notifications"
 
 export const useNotificationStore = defineStore("notifications", {
-  state: () => ({ info: null as NotificationInfo | null, }),
+  state: () => {
+    return { info: null as NotificationInfo | null };
+  },
   actions: {
     setInfo(info: NotificationInfo ) {
       this.info = info;

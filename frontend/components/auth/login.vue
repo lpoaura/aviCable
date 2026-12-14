@@ -4,13 +4,13 @@
 
       <v-card class="mx-auto pa-12 pb-8" elevation="0" rounded="lg">
 
-        <div class="text-subtitle-1 text-medium-emphasis">Account</div>
+        <div class="text-body-large text-medium-emphasis">Account</div>
 
         <v-text-field v-model="login.username" density="compact" placeholder="Usename"
           prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="nameRules" autofocus
           @keyup.enter="userLogin" />
 
-        <div class="text-subtitle-1 text-medium-emphasis d-flex align-center justify-space-between">
+        <div class="text-body-large text-medium-emphasis d-flex align-center justify-space-between">
           Password
 
         </div>
@@ -25,10 +25,10 @@
           {{ $t('login.sign-in') }}
         </v-btn>
         <div>
-          <NuxtLink class="text-caption text-decoration-none text-blue" to="/account/signup">{{ $t('login.sign-up') }} ?
+          <NuxtLink class="text-body-small text-decoration-none text-blue" to="/account/signup">{{ $t('login.sign-up') }} ?
           </NuxtLink>
           <v-spacer />
-          <!-- <NuxtLink class="text-caption text-decoration-none text-blue" to="/account/reset">{{
+          <!-- <NuxtLink class="text-body-small text-decoration-none text-blue" to="/account/reset">{{
             $t('login.forgotten-password') }}?</NuxtLink> -->
         </div>
         <!-- <v-card-text class="text-center">

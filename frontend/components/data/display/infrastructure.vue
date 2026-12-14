@@ -124,7 +124,7 @@ const colorRowItem = (item) => {
 </script>
 
 <style>
-.v-data-table /deep/ .v-data-table__wrapper {
+.v-data-table .v-data-table__wrapper {
   overflow: unset;
 }
 

@@ -1,7 +1,7 @@
 <template>
   <v-container>
     <v-row>
-      <v-col align-self="center" class="ma-5 pa-5" justify="center" cols="12">
+      <v-col class="align-self-center ma-5 pa-5" justify="center" cols="12">
         <h1><v-icon>mdi-information-outline</v-icon> {{ $t('about.title') }} {{ $t('app.appName') }}</h1>
         <div>
           <p class="py-2">
