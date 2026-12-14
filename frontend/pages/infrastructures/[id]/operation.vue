@@ -1,6 +1,6 @@
 <template>
   <NuxtLayout name="view">
-    <template #map><map-search :edit-mode="true" :mode="route.query.type.toLowerCase()" /></template>
+    <template #map><map-search :edit-mode="true" :mode="route.query.type?.toLowerCase()" /></template>
     <v-layout full-height>
       <v-app-bar density="compact" color="blue-grey-lighten-5">
         <v-app-bar-title>

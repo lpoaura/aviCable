@@ -126,7 +126,7 @@ const activateUser = async () => {
     try {
         const data = await api.patch<NotificationInfo>(`/api/v1/user/activate/${token.value}/`)
         notificationStore.setInfo(data)
-        checkStatus.value = data.type
+        checkStatus.value = data?.type
     } catch (error) {
         if (error && error instanceof Error) {
             notificationStore.setInfo({

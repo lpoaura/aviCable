@@ -17,6 +17,7 @@
     "@date-io/date-fns": "^3.2.0",
     "@geoman-io/leaflet-geoman-free": "^2.18.3",
     "@mdi/font": "^7.4.47",
+    "@nuxt/devtools": "^4.3.0",
     "@nuxt/eslint": "~1.9.0",
     "@nuxtjs/i18n": "^10.2.1",
     "@pinia/nuxt": "^0.11.3",

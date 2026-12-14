@@ -13,7 +13,7 @@
         </span>
         <v-list lines="two">
           <v-list-item v-for="(equipment, index) in operation.equipments" :key="index">
-            <template #title><v-chip>{{ equipment.type.code }} </v-chip> {{ equipment.type.label }} <strong>x{{
+            <template #title><v-chip>{{ equipment.type?.code }} </v-chip> {{ equipment.type?.label }} <strong>x{{
               equipment.count }}</strong>
             </template>
             <div v-if="equipment.reference"><strong>{{ $t("reference") }}</strong>&nbsp;: {{ equipment.reference }}
