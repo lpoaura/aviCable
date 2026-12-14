@@ -1,8 +1,10 @@
+from django.contrib.gis.geos import Point as GEOSPoint
 from django.test import TestCase
 from rest_framework.test import APIClient
 from sinp_nomenclatures.models import Nomenclature
+from sinp_nomenclatures.models import Type as NomenclatureType
 
-from cables.models import Operation
+from cables.models import Operation, Point, PointOperation
 from commons.tests.tests_commons import createTestUser, logTestUser
 from media.models import Media
 
@@ -551,3 +553,64 @@ class CreateLineOperationTestCase(TestCase):
         self.assertEqual(len(ops), 2)
         ops = Operation.objects.filter(infrastructure=self.line_id, last=True)
         self.assertEqual(len(ops), 1)
+
+
+class UpdateOperationTestCase(TestCase):
+    """Regression test: scalar fields sent on PUT (neutralization_level,
+    remark, date...) must be persisted and returned in the response."""
+
+    def setUp(self):
+        from django.contrib.auth.models import Permission
+
+        self.user = createTestUser("user", "password")
+        self.user.is_active = True
+        self.user.save()
+        perms = Permission.objects.filter(content_type__app_label="cables")
+        self.user.user_permissions.add(*perms)
+        self.client = APIClient()
+        self.client.force_authenticate(user=self.user)
+        ntype = NomenclatureType.objects.create(
+            mnemonic="network_type",
+            label="Network type",
+            create_date="2026-01-01",
+            update_date="2026-01-01",
+        )
+        network = Nomenclature.objects.create(
+            type=ntype, code="ELEC", label="Electrical"
+        )
+        self.point = Point.objects.create(
+            network_type=network, geom=GEOSPoint(5.95, 45.807264, srid=4326)
+        )
+        self.operation = PointOperation.objects.create(
+            infrastructure=self.point,
+            neutralization_level="partial",
+            date="2026-12-14",
+            remark="old remark",
+            geom=GEOSPoint(5.95022, 45.807264, srid=4326),
+        )
+
+    def test_put_persists_neutralization_level(self):
+        payload = {
+            "resourcetype": "PointOperation",
+            "id": self.operation.pk,
+            "infrastructure": self.point.pk,
+            "date": "2026-12-14",
+            "neutralization_level": "full",
+            "remark": "xcwvxcwf",
+            "equipments": [],
+            "media_id": [],
+            "geom": {"type": "Point", "coordinates": [5.95022, 45.807264]},
+        }
+        resp = self.client.put(
+            f"/api/v1/cables/operations/{self.operation.pk}/",
+            data=payload,
+            format="json",
+        )
+        self.assertEqual(resp.status_code, 200, resp.content)
+        self.assertEqual(
+            resp.json()["properties"]["neutralization_level"], "full"
+        )
+        self.assertEqual(resp.json()["properties"]["remark"], "xcwvxcwf")
+        self.operation.refresh_from_db()
+        self.assertEqual(self.operation.neutralization_level, "full")
+        self.assertEqual(self.operation.remark, "xcwvxcwf")
