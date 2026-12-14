@@ -6,7 +6,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Feature, FeatureCollection } from 'geojson';
 import {useDisplay} from 'vuetify'
 
 const {t} = useI18n()

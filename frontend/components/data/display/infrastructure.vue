@@ -28,7 +28,7 @@ Dans un modal
         :loading-text="$t('loading')" :items-per-page="-1" :fixed-header="true" class="elevation-1 fill-height"
         height="200" density="compact" :row-props="colorRowItem" @click:row="handleRowClick">
         <template #item.properties.id="{ value, item }">
-          <v-chip prepend-icon="mdi-eye-circle-outline" color="primary" link @click="showDetail(item)">
+          <v-chip prepend-icon="mdi-eye-circle-outline" color="primary" link @click.stop="showDetail(item)">
             {{ value }}
           </v-chip>
         </template>
@@ -118,7 +118,7 @@ const colorRowItem = (item) => {
   if (item.item.properties.id === selectedFeature.value?.properties.id) {
     return { class: 'bg-light-blue-lighten-5' };
   }
-  return { class: "success" }
+  return {}
 }
 
 </script>

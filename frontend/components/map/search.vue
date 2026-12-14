@@ -478,12 +478,15 @@ const municipalitiesOptionsStyle = (_feature: Feature) => {
 
 const displaySelectedFeature = (feature: Feature) => {
   const newObj = leaflet.geoJSON(feature)
-  mapObject.value?.setView(newObj.getBounds().getCenter(), 15)
+  if (feature.geometry.type === 'Point') {
+    mapObject.value?.setView(newObj.getBounds().getCenter(), 15)
+  } else {
+    mapObject.value?.fitBounds(newObj.getBounds(), { padding: [20, 20] })
+  }
   bufferedSelectedFeature.value = buffer(feature, 100, { units: 'meters' })
 }
 
-watch(() => selectedFeature, (newVal, oldVal) => {
-  console.log('MAP selectedFeature', newVal)
+watch(selectedFeature, (newVal, oldVal) => {
   if (newVal && JSON.stringify(newVal) !== JSON.stringify(oldVal)) {
     displaySelectedFeature(newVal)
   }

@@ -14,28 +14,31 @@
         </v-row>
       </v-card-text>
     </v-card>
-    <v-data-table-virtual v-model="selected" fixed-header :headers="headers" :search="search" :items="observationList"
-      :loading="!mortalityStore.getMortalityFeatures" loading-text="Loading... Please wait" item-value="name"
-      :items-per-page="-1" class="elevation-1 fill-height" height="200" density="compact" @click:row="handleRowClick">
-      <template #item.id="{ value, _item }">
-        <v-chip prepend-icon="mdi-eye-circle-outline" color="primary" link @click="router.push(`/mortality/${value}`)">
-          {{ value }}
-        </v-chip>
-      </template>
-      <template #item.properties.death_cause.label="{ value, item }">
-        <v-chip>
-          <v-icon :color="'red'">
-            {{ deathCauseIcons[item.properties?.death_cause.code] || 'mdi-help' }}
-          </v-icon> {{ value }}
-        </v-chip>
-      </template>
-      <template #item.properties.species.vernacular_name="{ value, item }">
-        <span :class="item.properties.count > 0 ? 'text-red-lighten-1 font-weight-bold' : 'text-grey-lighten-1'">{{
-          item.properties.count ||
-          'x'}}</span> <strong>{{ value }}</strong><br>
-        <i>{{ item.properties.species.scientific_name }} </i>
-      </template>
-    </v-data-table-virtual>
+    <v-layout class="fill-height">
+      <v-data-table-virtual v-model="selected" fixed-header :headers="headers" :search="search" :items="observationList"
+        :loading="!mortalityStore.getMortalityFeatures" loading-text="Loading... Please wait" item-value="name"
+        :items-per-page="-1" class="elevation-1 fill-height" height="200" density="compact" @click:row="handleRowClick">
+        <template #item.id="{ value, _item }">
+          <v-chip prepend-icon="mdi-eye-circle-outline" color="primary" link
+            @click.stop="router.push(`/mortality/${value}`)">
+            {{ value }}
+          </v-chip>
+        </template>
+        <template #item.properties.death_cause.label="{ value, item }">
+          <v-chip>
+            <v-icon :color="'red'">
+              {{ deathCauseIcons[item.properties?.death_cause.code] || 'mdi-help' }}
+            </v-icon> {{ value }}
+          </v-chip>
+        </template>
+        <template #item.properties.species.vernacular_name="{ value, item }">
+          <span :class="item.properties.count > 0 ? 'text-red-lighten-1 font-weight-bold' : 'text-grey-lighten-1'">{{
+            item.properties.count ||
+            'x' }}</span> <strong>{{ value }}</strong><br>
+          <i>{{ item.properties.species.scientific_name }} </i>
+        </template>
+      </v-data-table-virtual>
+    </v-layout>
   </div>
 </template>
 
