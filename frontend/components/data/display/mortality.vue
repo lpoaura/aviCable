@@ -19,9 +19,9 @@ v-model="search" :label="$t('Search')" prepend-inner-icon="mdi-magnify" single-l
     <v-layout class="fill-height">
       <v-data-table-virtual
 v-model="selected" :headers="tableHeaders" :items="observationList" item-value="id"
-        :loading="!mortalityStore.getMortalityFeatures" :loading-text="$t('loading')" :search="search"
+        :loading="mortalityStore.mortalityDataLoadingStatus" :loading-text="$t('loading')" :search="search"
         :items-per-page="-1" fixed-header class="elevation-1 fill-height" height="200" density="compact"
-        @click:row="handleRowClick">
+        :row-props="colorRowItem" @click:row="handleRowClick">
         <template #item.id="{ value, item }">
           <v-chip prepend-icon="mdi-eye-circle-outline" color="primary" link @click.stop="showDetail(item)">
             {{ value }}
@@ -45,6 +45,8 @@ v-model="selected" :headers="tableHeaders" :items="observationList" item-value="
 </template>
 
 <script setup lang="ts">
+import { storeToRefs } from 'pinia';
+
 const router = useRouter()
 const { t } = useI18n()
 
@@ -68,6 +70,8 @@ const tableHeaders = reactive([
 const mortalityStore = useMortalityStore()
 const coordinatesStore = useCoordinatesStore()
 
+const { selectedFeature } = storeToRefs(coordinatesStore)
+
 const speciesList = computed(() => mortalityStore.getMortalitySpecies.map(i => { return { state: i.vernacular_name, value: i.id } }))
 const observationList = computed(() => {
   return specie.value !== null ? mortalityStore.getMortalityFeatures.filter(i => i.properties?.species.id == specie.value) : mortalityStore.getMortalityFeatures
@@ -82,6 +86,13 @@ const showDetail = (rowItem) => {
 
 const handleRowClick = (_, object) => {
   coordinatesStore.setSelectedFeature(object.item)
+}
+
+const colorRowItem = (item) => {
+  if (item.item.id === selectedFeature.value?.id) {
+    return { class: 'bg-light-blue-lighten-5' };
+  }
+  return {}
 }
 </script>
 

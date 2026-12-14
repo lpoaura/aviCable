@@ -3,11 +3,19 @@
     <v-main>
       <v-tabs v-model="tab" bg-color="light-blue-darken-4" grow>
         <v-tab value="#infra">
-          <v-badge color="info" :content="countInfstr || '-'" floating>{{
-            $t('display.infrastructures') }}</v-badge>
+          <v-badge color="info" :content="countInfstr || '-'" floating>
+            <span class="d-flex align-center gap-2">
+              <v-progress-circular v-if="infstrDataLoadingStatus" indeterminate size="16" width="2" color="white" class="mr-1" />
+              {{ $t('display.infrastructures') }}
+            </span>
+          </v-badge>
         </v-tab>
         <v-tab value="#mortality" bg-color="red">
-          <v-badge color="error" :content="countMortality || '-'" floating>{{ $t('display.mortalityCases') }}
+          <v-badge color="error" :content="countMortality || '-'" floating>
+            <span class="d-flex align-center gap-2">
+              <v-progress-circular v-if="mortalityDataLoadingStatus" indeterminate size="16" width="2" color="white" class="mr-1" />
+              {{ $t('display.mortalityCases') }}
+            </span>
           </v-badge>
         </v-tab>
       </v-tabs>
@@ -33,8 +41,8 @@ const router = useRouter()
 const cableStore = useCablesStore()
 const mortalityStore = useMortalityStore()
 
-const { countInfstr } = storeToRefs(cableStore)
-const { countMortality } = storeToRefs(mortalityStore)
+const { countInfstr, infstrDataLoadingStatus } = storeToRefs(cableStore)
+const { countMortality, mortalityDataLoadingStatus } = storeToRefs(mortalityStore)
 
 watch(tab, (value) => {
   router.push(`${route.path}${value}`)

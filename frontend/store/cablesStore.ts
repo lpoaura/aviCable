@@ -136,6 +136,7 @@ export const useCablesStore = defineStore('cables', {
       }
       const { signal } = this.controller;
       try {
+        this.infstrDataLoadingStatus = true
         const [infstrData, opData] = await Promise.all([
           api.get<CablesFeatureCollection>(
             '/api/v1/cables/infrastructures', { signal, params }
@@ -146,7 +147,6 @@ export const useCablesStore = defineStore('cables', {
         ]);
         this.opData = opData
         this.infstrData = infstrData
-        this.infstrDataLoadingStatus = false
       } catch (error) {
         if (error instanceof Error && error.name === 'AbortError') {
           console.debug('getAllInfrastructureData Requête annulée');
@@ -155,6 +155,7 @@ export const useCablesStore = defineStore('cables', {
         }
       } finally {
         // Reset loading status and controller
+        this.infstrDataLoadingStatus = false;
         this.controller = null; // Reset the controller after the request
       }
     },

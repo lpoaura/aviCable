@@ -9,6 +9,7 @@ import type { GeoApiFrProvider } from "leaflet-geosearch";
 export interface MortalityStoreState {
   mortalityData: FeatureCollection; // Replace 'any' with a more specific type if possible
   mortalityItem: Feature;
+  mortalityDataLoadingStatus: boolean;
   error: Error | null;
   controller: AbortController | null;
 }
