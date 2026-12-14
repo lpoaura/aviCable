@@ -193,6 +193,7 @@
     "observer": "Observateur",
     "specie": "Espèce",
     "dataSourceUrl": "URL de la donnée originale",
-    "count": "Dénombrement"
+    "count": "Dénombrement",
+    "cause": "Cause"
   }
 }

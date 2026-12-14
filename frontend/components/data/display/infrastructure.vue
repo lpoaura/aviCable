@@ -5,17 +5,19 @@ A faire sur l'interface
 Dans un modal
 -->
 <template>
-  <v-main class="fill-height">
+  <div class="fill-height">
     <v-card>
       <v-card-text>
         <v-row>
           <v-col cols="12" md="6">
-            <v-select v-model="display" label="Type d'infrastructure"
+            <v-select
+v-model="display" label="Type d'infrastructure"
               :items="[{ state: $t('display.all'), value: 'both' }, { state: $t('infrastructure.supports'), value: 'poles' }, { state: $t('display.lines'), value: 'segments' }]"
               item-title="state" item-value="value" variant="outlined" density="compact" />
           </v-col>
           <v-col cols="12" md="6">
-            <v-text-field v-model="search" label="Search" prepend-inner-icon="mdi-magnify" single-line
+            <v-text-field
+v-model="search" :label="$t('Search')" prepend-inner-icon="mdi-magnify" single-line
               variant="outlined" hide-details density="compact" />
           </v-col>
         </v-row>
@@ -23,7 +25,8 @@ Dans un modal
       </v-card-text>
     </v-card>
     <v-layout class="fill-height">
-      <v-data-table-virtual v-model="selected" :headers="tableHeaders" :items="dataSource[display]"
+      <v-data-table-virtual
+v-model="selected" :headers="tableHeaders" :items="dataSource[display]"
         item-value="properties.id" :loading="cableStore.infstrDataLoadingStatus" :search="search"
         :loading-text="$t('loading')" :items-per-page="-1" :fixed-header="true" class="elevation-1 fill-height"
         height="200" density="compact" :row-props="colorRowItem" @click:row="handleRowClick">
@@ -33,7 +36,7 @@ Dans un modal
           </v-chip>
         </template>
         <template #item.properties.network_type.code="{value, item}">
-          {{value}}<br><small class="text-grey" v-if="item.properties.length">({{ item.properties.length }}&nbsp;m)</small>
+          {{value}}<br><small v-if="item.properties.length" class="text-grey">({{ item.properties.length }}&nbsp;m)</small>
         </template>
         <template #item.properties.diagnosis.0="{ _, item }">
           <widgets-risk-level-status :display-mortality="true" :data="item" :detail="false" />
@@ -50,7 +53,7 @@ Dans un modal
         </template>
       </v-data-table-virtual>
     </v-layout>
-  </v-main>
+  </div>
 </template>
 
 <script setup lang="ts">

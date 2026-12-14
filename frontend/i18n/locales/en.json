@@ -100,7 +100,8 @@
   "mortality": {
     "new_mortality": "New mortality case",
     "observer": "Observer",
-    "mortality_case": "Mortality case"
+    "mortality_case": "Mortality case",
+    "cause": "Cause of death"
   },
   "pwa": {
     "reloadNeeded": "A new version of the application is available",
