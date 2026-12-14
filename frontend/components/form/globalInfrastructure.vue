@@ -1,7 +1,13 @@
 <template>
   <v-card elevation="0" class="fill-height">
-    <form-infrastructure v-if="step === 1" :infrastructure-type="infrastructureType" @next-step="nextStep" />
-    <form-diagnosis v-else :infrastructure-type="infrastructureType" />
+    <v-stepper v-model="step" :items="stepperItems" fill-height hide-actions>
+      <template #item.1>
+        <form-infrastructure :infrastructure-type="infrastructureType" @next-step="nextStep" />
+      </template>
+      <template #item.2>
+        <form-diagnosis :infrastructure-type="infrastructureType" />
+      </template>
+    </v-stepper>
   </v-card>
 </template>
 
@@ -12,6 +18,11 @@ const route = useRoute()
 const nextStep = () => {
   step.value++;
 }
+
+const stepperItems = [
+  { title: 'Support', value: 1 },
+  { title: 'Diagnostic', value: 2 },
+]
 
 const infrastructureType = computed(() => {
   const type = route.query.type
