@@ -101,5 +101,13 @@
     "new_mortality": "New mortality case",
     "observer": "Observer",
     "mortality_case": "Mortality case"
+  },
+  "pwa": {
+    "reloadNeeded": "A new version of the application is available",
+    "reload": "Reload",
+    "close": "Close",
+    "installPwa": "Install the application",
+    "install": "Install",
+    "cancel": "Cancel"
   }
 }

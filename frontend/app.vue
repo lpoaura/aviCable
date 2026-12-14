@@ -85,16 +85,16 @@ onMounted(() => {
 <style>
 .pwa-toast {
   position: fixed;
-  right: 0;
-  bottom: 0;
-  margin: 16px;
+  right: 16px;
+  bottom: 16px;
+  max-width: 360px;
   padding: 12px;
   border: 1px solid #8885;
   border-radius: 4px;
-  z-index: 1;
+  z-index: 2400;
   text-align: left;
   box-shadow: 3px 4px 5px 0 #8885;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: #fff;
 }
 
 .pwa-toast .message {
@@ -107,5 +107,20 @@ onMounted(() => {
   margin-right: 5px;
   border-radius: 5px;
   padding: 3px 10px;
+  cursor: pointer;
+}
+
+.pwa-toast button:first-of-type {
+  background-color: #0277bd;
+  border-color: #0277bd;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .pwa-toast {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+  }
 }
 </style>
