@@ -330,7 +330,7 @@ class BaseOperationSerializer(GeoFeatureModelSerializer):
 
         instance.equipments.set(equipments)
         instance.media.set(media)
-        return instance
+        return super().update(instance, validated_data)
 
     def create(self, validated_data):
         logger.debug("<BaseOperationSerializer.create>")
