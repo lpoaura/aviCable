@@ -2,13 +2,15 @@
 import { defineStore } from 'pinia'
 import type { FeatureCollection } from 'geojson'
 import type { GeoAreaFeatureCollection , GeoAreasFetchParams} from '~/types/geoAreas';
+import { readPersisted } from '~/utils/localStorage';
 
+const persistedMunicipalitiesVisible = readPersisted<boolean>("geoAreas:municipalitiesVisible", false);
 
 export const useGeoAreasStore = defineStore('geoAreas', {
   state: () => ({
     municipalities: {} as GeoAreaFeatureCollection, // Infrastructure data
     departements: {} as GeoAreaFeatureCollection,
-    municipalitiesVisible: false,
+    municipalitiesVisible: persistedMunicipalitiesVisible,
     departmentsVisible: false,
     // pointData: {}, // Pole and Pylon data
     // lineData: {}, // Cable lines data

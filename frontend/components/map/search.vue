@@ -3,25 +3,25 @@
     @moveend="getBbox">
     <template v-if="mapReady">
       <l-tile-layer v-for="baseLayer in baseLayers" :key="baseLayer.id" :name="baseLayer.name" :url="baseLayer.url"
-        :visible="baseLayer.default" :attribution="baseLayer.attribution" :layer-type="baseLayer.layer_type" />
+        :visible="isBaseLayerVisible(baseLayer)" :attribution="baseLayer.attribution" :layer-type="baseLayer.layer_type" />
       <template v-f="otherNetworksLayersReady = true">
         <l-geo-json v-for="(layer, index) in validInfrastructuresLayers" :key='index' :geojson="layer.data"
           :ref="layer.ref" :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name"
-          layer-type="overlay" @ready="infrastructureLayersReady = true" />
+          layer-type="overlay" :visible="isOverlayVisible(layer.name, true)" @ready="infrastructureLayersReady = true" />
       </template>
       <template v-if="infrastructureLayersReady">
         <l-geo-json v-for="(layer, index) in validOperatedInfrastructuresLayers" :key='index' :geojson="layer.data"
           :ref="layer.ref" :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name"
-          layer-type="overlay" />
+          layer-type="overlay" :visible="isOverlayVisible(layer.name, true)" />
       </template>
       <l-geo-json v-if="municipalities && !(Object.keys(municipalities).length === 0)" name="Communes"
         layer-type="overlay" ref="municipalitiesLayer" :geojson="municipalities"
-        :options-style="municipalitiesOptionsStyle" :visible="municipalitiesVisible" />
+        :options-style="municipalitiesOptionsStyle" :visible="isOverlayVisible('Communes', municipalitiesVisible)" />
       <l-geo-json v-for="(layer, index) in validOtherNetworksLayers" :key='index' :geojson="layer.data" :ref="layer.ref"
         :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name" layer-type='overlay'
-        @ready="otherNetworksLayersReady = true" :visible="layer.visible" />
+        @ready="otherNetworksLayersReady = true" :visible="isOverlayVisible(layer.name, layer.visible)" />
       <l-geo-json v-if="isValidFeatureCollection(mortalityData)" name="Mortalité" layer-type="overlay" ref="mortality"
-        :geojson="mortalityData" :options="mortalityGeoJsonOptions()" />
+        :geojson="mortalityData" :options="mortalityGeoJsonOptions()" :visible="isOverlayVisible('Mortalité', true)" />
       <l-geo-json v-if="bufferedSelectedFeature" :geojson="bufferedSelectedFeature"
         :options-style="bufferedSelectedFeatureGeoJsonOptionsStyle" />
       <l-geo-json v-if="bufferedMortalityInfrastructure" :geojson="bufferedMortalityInfrastructure"
@@ -47,7 +47,7 @@ import { LMap, LTileLayer, LGeoJson, LControlLayers, LControl, LControlScale } f
 import buffer from '@turf/buffer'
 import type { BBox, Feature, FeatureCollection, GeometryObject } from "geojson"
 import type { StoreGeneric } from "pinia"
-import type { Layer, Map, LatLng, LatLngBounds } from "leaflet";
+import type { Layer, Map, LatLng, LatLngBounds, LayerEvent } from "leaflet";
 import { computed, ref, type Ref } from 'vue';
 import type { MortalityFeature } from '~/types/mortality';
 import type { CablesFeature, NetworkFeatureCollection, NetworkFeature, NewLayerType } from '~/types/cables';
@@ -83,7 +83,6 @@ const infrastructureLayersReady: Ref<boolean> = ref(false)
 const otherNetworksLayersReady: Ref<boolean> = ref(false)
 const bufferedSelectedFeature: Ref<Feature<GeometryObject> | undefined> = ref(undefined)
 const bufferedMortalityInfrastructure: Ref<Feature<GeometryObject> | undefined> = ref(undefined)
-const enedisIsVisible = ref(false)
 // const rteIsVisible = ref(false)
 
 const {
@@ -107,9 +106,14 @@ const {
   // rteInfrastructure,
 } = storeToRefs(cableStore)
 const { mortalityData } = storeToRefs(mortalityStore)
-const { baseLayers } = storeToRefs(mapLayersStore)
+const { baseLayers, selectedBaseLayerId, visibleOverlays } = storeToRefs(mapLayersStore)
 const { refreshData } = storeToRefs(globalStore)
 const { municipalities, municipalitiesVisible } = storeToRefs(geoAreasStore)
+
+// Synchroniser municipalitiesVisible avec visibleOverlays au montage
+if (municipalitiesVisible.value && visibleOverlays.value['Communes'] === undefined) {
+  mapLayersStore.setOverlayVisibility('Communes', true)
+}
 
 const iconDict: { [key: string]: string } = {
   COD_EL: 'lightning-bolt',
@@ -167,7 +171,7 @@ const operatedInfraStructureLayers = computed(() => [
 
 const otherNetworksLayers = computed(() => [
   {
-    visible: enedisIsVisible.value,
+    visible: isOverlayVisible('Réseau ENEDIS', false),
     data: enedisInfrastructure.value,
     options: enedisInfrastructureGeoJsonOptions,
     optionsStyle: enedisInfrastructureGeoJsonOptionsStyle,
@@ -194,6 +198,17 @@ const validOtherNetworksLayers = computed(() => {
     return isValidFeatureCollection(layer.data)
   });
 });
+
+const isBaseLayerVisible = (baseLayer: { id: number; default?: boolean }) => {
+  if (selectedBaseLayerId.value !== null) {
+    return selectedBaseLayerId.value === baseLayer.id;
+  }
+  return baseLayer.default;
+};
+
+const isOverlayVisible = (name: string, defaultValue: boolean = true) => {
+  return visibleOverlays.value[name] ?? defaultValue;
+};
 
 const infrastructurePopupContent = (feature: CablesFeature) => `
   <div>
@@ -621,6 +636,26 @@ const hookUpDraw = async () => {
     GeoSearchControl({
       provider,
     }).addTo(mapObject.value)
+
+    // Persistance des couches : écouter les changements du contrôle des couches
+    mapObject.value.on('baselayerchange', (e: LayerEvent) => {
+      const matched = baseLayers.value.find((l) => l.name === e.name)
+      if (matched) {
+        mapLayersStore.setSelectedBaseLayerId(matched.id)
+      }
+    })
+    mapObject.value.on('overlayadd', (e: LayerEvent) => {
+      mapLayersStore.setOverlayVisibility(e.name, true)
+      if (e.name === 'Communes') {
+        municipalitiesVisible.value = true
+      }
+    })
+    mapObject.value.on('overlayremove', (e: LayerEvent) => {
+      mapLayersStore.setOverlayVisibility(e.name, false)
+      if (e.name === 'Communes') {
+        municipalitiesVisible.value = false
+      }
+    })
 
     if (mapObject.value && editMode) {
       console.debug('editMode & mode', editMode, mode)

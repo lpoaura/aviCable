@@ -6,6 +6,7 @@ import { defineStore } from "pinia";
 import type { LineString, Feature } from "geojson";
 import type { LatLng } from "leaflet";
 import type { CablesFeature } from "~/types/cables";
+import { readPersisted } from "~/utils/localStorage";
 
 interface NewPointCoord {
   lat: number | null;
@@ -13,16 +14,20 @@ interface NewPointCoord {
   default?: null;
 }
 
+const persistedCenter = readPersisted<LatLng>("coordinates:center", { lat: 46.64, lng: 2.2 });
+const persistedZoom = readPersisted<number>("coordinates:zoom", 6);
+const persistedBbox = readPersisted<string | null>("coordinates:bbox", null);
+
 export const useCoordinatesStore = defineStore("coordinates", {
   state: () => ({
     selectedFeature: null as Feature | null,
-    center: { lat: 46.64, lng: 2.2 } as LatLng,
-    zoom: 6,
+    center: persistedCenter as LatLng,
+    zoom: persistedZoom,
     newPointCoord: {} as NewPointCoord,
     newLineCoord: [],
     newGeoJSONLine: { coordinates: [], type: "LineString" } as LineString,
     newGeoJSONObject: {} as Feature,
-    bbox: null as string | null,
+    bbox: persistedBbox as string | null,
     mortalityGetInfrastructure: false,
     mortalityInfrastructure: {} as CablesFeature | null,
   }),
