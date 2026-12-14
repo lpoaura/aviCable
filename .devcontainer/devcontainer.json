@@ -33,7 +33,7 @@
         "editorconfig.editorconfig",
         "mikestead.dotenv",
         "oouo-diogo-perdigao.docthis",
-        "ms-python.black-formatter",
+        "charliermarsh.ruff",
         "wholroyd.jinja",
         "vue.volar",
         "ms-python.python"
@@ -43,7 +43,7 @@
           "editor.codeActionsOnSave": {
             "source.organizeImports": "explicit"
           },
-          "editor.defaultFormatter": "ms-python.black-formatter"
+          "editor.defaultFormatter": "charliermarsh.ruff"
         },
         "makefile.configureOnOpen": false
       }
