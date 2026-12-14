@@ -1,6 +1,6 @@
 <template>
   <v-container class="fill-height pa-0 d-flex align-center flex-wrap" fluid>
-    <v-card class="fill-height" width="100%">
+    <v-card class="fill-height d-flex align-center justify-center" width="100%">
       <slot />
     </v-card>
   </v-container>

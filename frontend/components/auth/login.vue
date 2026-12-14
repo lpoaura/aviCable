@@ -1,36 +1,77 @@
 <template>
-  <v-sheet width="100%" max-width="600" class="mx-auto">
+    <v-sheet
+        width="100%"
+        max-width="600"
+        class="mx-auto"
+    >
+
     <v-form ref="loginForm" v-model="formValid" @keyup.enter="userLogin">
 
-      <v-card class="mx-auto pa-12 pb-8" elevation="0" rounded="lg">
+      <v-card class="mx-auto pa-10 pb-8" elevation="2" rounded="lg">
 
-        <div class="text-body-large text-medium-emphasis">Account</div>
-
-        <v-text-field v-model="login.username" density="compact" placeholder="Usename"
-          prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="nameRules" autofocus
-          @keyup.enter="userLogin" />
-
-        <div class="text-body-large text-medium-emphasis d-flex align-center justify-space-between">
-          Password
-
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <v-icon icon="mdi-shield-lock-outline" size="48" color="primary" class="mb-3" />
+          <h2 class="text-h5 font-weight-bold mb-1">{{ $t('login.welcome-back') }}</h2>
+          <p class="text-body-2 text-medium-emphasis">{{ $t('login.sign-in-to-continue') }}</p>
         </div>
 
-        <v-text-field v-model="login.password" :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
-          :type="visible ? 'text' : 'password'" density="compact" placeholder="Enter your password"
-          prepend-inner-icon="mdi-lock-outline" variant="outlined" :rules="pwdRules"
-          @click:append-inner="visible = !visible" />
+        <!-- Username -->
+        <v-text-field
+          v-model="login.username"
+          :label="$t('login.username')"
+          density="comfortable"
+          placeholder="ex: johndoe"
+          prepend-inner-icon="mdi-account-outline"
+          variant="outlined"
+          :rules="nameRules"
+          autofocus
+          class="mb-4"
+          hide-details="auto"
+        />
 
-        <v-btn block class="mb-8" color="blue" size="large" variant="flat" :loading="loading" :disabled="!formValid"
-          @click="userLogin()">
+        <!-- Password -->
+        <v-text-field
+          v-model="login.password"
+          :label="$t('login.password')"
+          :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
+          :type="visible ? 'text' : 'password'"
+          density="comfortable"
+          placeholder="••••••••"
+          prepend-inner-icon="mdi-lock-outline"
+          variant="outlined"
+          :rules="pwdRules"
+          hide-details="auto"
+          @click:append-inner="visible = !visible"
+        />
+
+        <!-- Submit -->
+        <v-btn
+          block
+          color="primary"
+          size="large"
+          variant="flat"
+          class="mt-6 mb-6 text-none font-weight-bold"
+          :loading="loading"
+          :disabled="!formValid"
+          @click="userLogin()"
+        >
           {{ $t('login.sign-in') }}
+          <template #loader>
+            <v-progress-circular indeterminate size="22" width="2" />
+          </template>
         </v-btn>
-        <div>
-          <NuxtLink class="text-body-small text-decoration-none text-blue" to="/account/signup">{{ $t('login.sign-up') }} ?
+
+        <!-- Links -->
+        <div class="d-flex justify-space-between align-center text-body-2">
+          <NuxtLink class="text-decoration-none text-primary font-weight-medium" to="/account/signup">
+            {{ $t('login.sign-up') }}
           </NuxtLink>
-          <v-spacer />
-          <NuxtLink class="text-body-small text-decoration-none text-blue" to="/account/reset">{{
-            $t('login.forgotten-password') }}?</NuxtLink>
+          <NuxtLink class="text-decoration-none text-medium-emphasis" to="/account/reset">
+            {{ $t('login.forgotten-password') }}
+          </NuxtLink>
         </div>
+
       </v-card>
     </v-form>
   </v-sheet>

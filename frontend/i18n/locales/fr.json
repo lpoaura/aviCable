@@ -47,9 +47,12 @@
   },
   "auth": {
     "createAccount": "Créer un compte",
+    "createAccountSubtitle": "Renseigne tes informations pour commencer",
+    "alreadyHaveAccount": "Tu as déjà un compte ? Se connecter",
     "activate": "Activer",
     "accountActivation": "Activer le compte",
     "username": "Nom d'utilisateur",
+    "usernameUsedForLogin": "Cet identifiant sera utilisé pour te connecter par la suite",
     "email": "E-mail",
     "firstName": "Prénom",
     "lastName": "Nom",
@@ -158,7 +161,9 @@
     "sign-in": "Se connecter",
     "sign-up": "Créer un compte",
     "username": "Identifiant",
-    "forgotten-password": "Mot de mot de passe oublié"
+    "forgotten-password": "Mot de passe oublié ?",
+    "welcome-back": "Bon retour !",
+    "sign-in-to-continue": "Connecte-toi pour continuer"
   },
   "operation": {
     "eqmt-type": "Type d'équipements",

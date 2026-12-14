@@ -2,8 +2,7 @@
     <v-sheet
         width="100%"
         max-width="600"
-        class="mx-auto d-flex flex-column justify-center"
-        min-height="100vh"
+        class="mx-auto"
     >
         <v-card class="mx-auto pa-10 pb-8" elevation="1" width="100%">
             <!-- En-tête avec icône -->

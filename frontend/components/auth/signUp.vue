@@ -1,54 +1,158 @@
 <template>
-    <v-sheet width="100%" max-width="600" class="mx-auto">
+    <v-sheet
+        width="100%"
+        max-width="600"
+        class="mx-auto"
+    >
 
-        <v-form ref="signUpForm" v-model="formValid">
-            <v-card class="mx-auto pa-12 pb-8" elevation="0" rounded="lg">
-                <h1><v-icon>mdi-account-plus</v-icon> {{ $t('auth.createAccount') }}</h1>
-                <div class="text-body-large text-medium-emphasis">{{ $t('auth.username') }}</div>
-                <v-text-field v-model="formValue.username" density="compact" :placeholder="$t('auth.username')"
-                    prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="required" autofocus />
+    <v-form ref="signUpForm" v-model="formValid" @keyup.enter="signUp">
 
-                <div class="text-body-large text-medium-emphasis">{{ $t('auth.firstName') }}</div>
-                <v-text-field v-model="formValue.first_name" density="compact" :placeholder="$t('auth.firstName')"
-                    prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="required" />
+      <v-card class="mx-auto pa-10 pb-8" elevation="2" rounded="lg">
 
-                <div class="text-body-large text-medium-emphasis">{{ $t('auth.lastName') }}</div>
-                <v-text-field v-model="formValue.last_name" density="compact" :placeholder="$t('auth.lastName')"
-                    prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="required" />
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <v-icon icon="mdi-account-plus-outline" size="48" color="primary" class="mb-3" />
+          <h2 class="text-h5 font-weight-bold mb-1">{{ $t('auth.createAccount') }}</h2>
+          <p class="text-body-2 text-medium-emphasis">{{ $t('auth.createAccountSubtitle') }}</p>
+        </div>
 
-                <div class="text-body-large text-medium-emphasis">{{ $t('auth.email') }}</div>
-                <v-text-field v-model="formValue.email" density="compact" :placeholder="$t('auth.email')"
-                    prepend-inner-icon="mdi-account-outline" variant="outlined" :rules="required" />
+        <!-- Username -->
+        <v-text-field
+          v-model="formValue.username"
+          :label="$t('auth.username')"
+          density="comfortable"
+          prepend-inner-icon="mdi-account-outline"
+          variant="outlined"
+          :rules="required"
+          autofocus
+          class="mb-1"
+          hide-details="auto"
+        />
+        <p class="text-caption text-medium-emphasis mb-4 ml-1">
+          {{ $t('auth.usernameUsedForLogin') }}
+        </p>
 
-                <div class="text-body-large text-medium-emphasis d-flex align-center justify-space-between">
-                    {{ $t('auth.password') }}
-                </div>
-                <v-text-field v-model="formValue.password" :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
-                    :type="visible ? 'text' : 'password'" density="compact" :placeholder="$t('auth.password')"
-                    prepend-inner-icon="mdi-lock-outline" variant="outlined" :rules="passwordRules"
-                    @click:append-inner="visible = !visible" />
-                <v-progress-linear v-if="pwdStrength" v-model="pwdStrength.value" :color="pwdStrength.color" />
+        <!-- First name / Last name -->
+        <v-row dense>
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="formValue.first_name"
+              :label="$t('auth.firstName')"
+              density="comfortable"
+              prepend-inner-icon="mdi-account-outline"
+              variant="outlined"
+              :rules="required"
+              hide-details="auto"
+            />
+          </v-col>
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="formValue.last_name"
+              :label="$t('auth.lastName')"
+              density="comfortable"
+              prepend-inner-icon="mdi-account-outline"
+              variant="outlined"
+              :rules="required"
+              hide-details="auto"
+            />
+          </v-col>
+        </v-row>
 
-                <div class="text-body-large text-medium-emphasis d-flex align-center justify-space-between">
-                    {{ $t('auth.confirmPassword') }}
-                </div>
-                <v-text-field v-model="confirmPassword" :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
-                    :type="visible ? 'text' : 'password'" density="compact" :placeholder="$t('auth.confirmPassword')"
-                    prepend-inner-icon="mdi-lock-outline" variant="outlined" :rules="confirmPasswordRules" />
+        <!-- Email -->
+        <v-text-field
+          v-model="formValue.email"
+          :label="$t('auth.email')"
+          density="comfortable"
+          type="email"
+          prepend-inner-icon="mdi-email-outline"
+          variant="outlined"
+          :rules="required"
+          class="mb-4"
+          hide-details="auto"
+        />
 
+        <!-- Password -->
+        <v-text-field
+          v-model="formValue.password"
+          :label="$t('auth.password')"
+          :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
+          :type="visible ? 'text' : 'password'"
+          density="comfortable"
+          prepend-inner-icon="mdi-lock-outline"
+          variant="outlined"
+          :rules="passwordRules"
+          hide-details="auto"
+          @click:append-inner="visible = !visible"
+        />
+        <v-progress-linear
+          v-if="formValue.password"
+          :model-value="pwdStrength.value"
+          :color="pwdStrength.color"
+          height="4"
+          rounded
+          class="mb-4"
+        />
 
-                <div class="text-body-large text-medium-emphasis">{{ $t('auth.areasOfIntervention') }}</div>
-                <v-autocomplete v-model="formValue.areas" chips :items="areas" item-title="label" item-value="id"
-                    :rules="listRequired" hide-selected :label="$t('auth.areasOfIntervention')" multiple deletable-chips
-                    variant="outlined" density="compact" clearable required />
+        <!-- Confirm password -->
+        <v-text-field
+          v-model="confirmPassword"
+          :label="$t('auth.confirmPassword')"
+          :append-inner-icon="visibleConfirm ? 'mdi-eye-off' : 'mdi-eye'"
+          :type="visibleConfirm ? 'text' : 'password'"
+          density="comfortable"
+          prepend-inner-icon="mdi-lock-check-outline"
+          variant="outlined"
+          :rules="confirmPasswordRules"
+          hide-details="auto"
+          @click:append-inner="visibleConfirm = !visibleConfirm"
+        />
 
-                <v-btn block class="mb-8" color="blue" size="large" variant="flat" :loading="loading"
-                    :disabled="!formValid" @click="signUp()">
-                    {{ $t('login.sign-up') }}
-                </v-btn>
-            </v-card>
-        </v-form>
-    </v-sheet>
+        <!-- Areas of intervention -->
+        <v-autocomplete
+          v-model="formValue.areas"
+          :items="areas"
+          item-title="label"
+          item-value="id"
+          :label="$t('auth.areasOfIntervention')"
+          :rules="listRequired"
+          chips
+          deletable-chips
+          multiple
+          hide-selected
+          clearable
+          variant="outlined"
+          density="comfortable"
+          class="mt-4"
+          hide-details="auto"
+        />
+
+        <!-- Submit -->
+        <v-btn
+          block
+          color="primary"
+          size="large"
+          variant="flat"
+          class="mt-6 mb-6 text-none font-weight-bold"
+          :loading="loading"
+          :disabled="!formValid"
+          @click="signUp()"
+        >
+          {{ $t('login.sign-up') }}
+          <template #loader>
+            <v-progress-circular indeterminate size="22" width="2" />
+          </template>
+        </v-btn>
+
+        <!-- Back to login -->
+        <div class="text-center text-body-2">
+          <NuxtLink class="text-decoration-none text-primary font-weight-medium" to="/account/login">
+            {{ $t('auth.alreadyHaveAccount') }}
+          </NuxtLink>
+        </div>
+
+      </v-card>
+    </v-form>
+  </v-sheet>
 </template>
 
 <script setup lang="ts">
@@ -82,12 +186,13 @@ const passwordRules = reactive([
     (value: string) => zxcvbn(value).score >= 3 || t('auth.passwordStrengthRequired'),
 ])
 const confirmPasswordRules = reactive([
-    (value: string) => !!value || t('confirmPassword'),
+    (value: string) => !!value || t('auth.confirmPassword'),
     (value: string) =>
         value === formValue.password || t('auth.confirmPasswordNotMatch'),
 ])
 
 const visible = ref(false)
+const visibleConfirm = ref(false)
 
 const authStore = useAuthStore()
 const nomenclaturesStore = useNomenclaturesStore()

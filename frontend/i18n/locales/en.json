@@ -69,9 +69,12 @@
   },
   "auth": {
     "createAccount": "Create an account",
+    "createAccountSubtitle": "Fill in your details to get started",
+    "alreadyHaveAccount": "Already have an account? Sign in",
     "activate": "Activate",
     "accountActivation": "Activate account",
     "username": "Username",
+    "usernameUsedForLogin": "This username will be used to sign in later",
     "email": "Email",
     "firstName": "First name",
     "lastName": "Last name",
@@ -92,10 +95,14 @@
   },
   "login": {
     "password": "Password",
-    "required_pwd_msg": "Username is required",
+    "required_pwd_msg": "Password is required",
     "required_username_msg": "Username is required",
     "sign-in": "Sign in",
-    "username": "Username"
+    "sign-up": "Sign up",
+    "forgotten-password": "Forgot password?",
+    "username": "Username",
+    "welcome-back": "Welcome back",
+    "sign-in-to-continue": "Sign in to continue"
   },
   "picture": {
     "add_file": "Add Pictures",
