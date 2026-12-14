@@ -648,6 +648,7 @@ const hookUpDraw = async () => {
 
   if (mapObject.value) {
     mapReady.value = true;
+    getBbox();
 
     // GeoLocate plugin
     leaflet.control.locate({ icon: 'mdi mdi-crosshairs-gps' }).addTo(mapObject.value)

@@ -1,5 +1,5 @@
 <template>
-  <v-card elevation="0" class="fill-height">
+  <v-card elevation="0">
     <v-form ref="form" v-model="formValid">
       <v-card-text>
         <v-row>

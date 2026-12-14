@@ -1,6 +1,6 @@
 <template>
-  <v-card elevation="0" class="fill-height">
-    <v-stepper v-model="step" :items="stepperItems" fill-height hide-actions>
+  <v-card elevation="0">
+    <v-stepper v-model="step" :items="stepperItems" hide-actions>
       <template #item.1>
         <form-infrastructure :infrastructure-type="infrastructureType" @next-step="nextStep" />
       </template>
