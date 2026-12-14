@@ -1,0 +1,16 @@
+# Override used only by the VS Code dev container.
+# Exposes the database to the host so SQL clients can connect from VS Code.
+# The published host port is configurable per developer via DEVCONTAINER_POSTGRES_HOST_PORT
+# in .env (default 5432), e.g. DEVCONTAINER_POSTGRES_HOST_PORT=5436 if 5432 is already in use.
+# No need to edit devcontainer.json: VS Code shows the published port in the Ports panel.
+services:
+  db:
+    ports:
+      - ${DEVCONTAINER_POSTGRES_HOST_PORT:-5432}:5432
+
+  # Mount the whole repo into the frontend container so the dev container
+  # workspace can show both frontend/ and backend/. The frontend app itself
+  # keeps running from /app (mounted in docker-compose.debug.yml).
+  frontend:
+    volumes:
+      - ../:/workspace

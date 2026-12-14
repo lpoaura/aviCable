@@ -1,0 +1,52 @@
+{
+  "name": "avicable (frontend + backend + db)",
+  "dockerComposeFile": [
+    "../docker-compose.yml",
+    "../docker-compose.debug.yml",
+    "./docker-compose.devcontainer.yml"
+  ],
+  "service": "frontend",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  // The PostgreSQL port is intentionally NOT listed here: it is published by Docker
+  // (see docker-compose.devcontainer.yml) and each developer can override the host port
+  // via DEVCONTAINER_POSTGRES_HOST_PORT in .env. VS Code lists it automatically in the
+  // Ports panel, so this file never needs to be edited for that.
+  "forwardPorts": [3000, 8000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Frontend (Nuxt)",
+      "onAutoForward": "openPreview"
+    },
+    "8000": {
+      "label": "Backend (Django)"
+    }
+  },
+  "postCreateCommand": "cd /app && ([ -d node_modules ] || npm ci)",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "njpwerner.autodocstring",
+        "batisteo.vscode-django",
+        "ryanluker.vscode-coverage-gutters",
+        "editorconfig.editorconfig",
+        "mikestead.dotenv",
+        "oouo-diogo-perdigao.docthis",
+        "ms-python.black-formatter",
+        "wholroyd.jinja",
+        "vue.volar",
+        "ms-python.python"
+      ],
+      "settings": {
+        "[python]": {
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+          },
+          "editor.defaultFormatter": "ms-python.black-formatter"
+        },
+        "makefile.configureOnOpen": false
+      }
+    }
+  }
+}
