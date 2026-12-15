@@ -26,7 +26,7 @@ export const useCoordinatesStore = defineStore("coordinates", {
     newPointCoord: {} as NewPointCoord,
     newLineCoord: [],
     newGeoJSONLine: { coordinates: [], type: "LineString" } as LineString,
-    newGeoJSONObject: {} as Feature,
+    newGeoJSONObject: null as Feature | null,
     bbox: persistedBbox as string | null,
     mortalityGetInfrastructure: false,
     mortalityInfrastructure: {} as CablesFeature | null,
@@ -77,7 +77,7 @@ export const useCoordinatesStore = defineStore("coordinates", {
     setNewLineCoord(data: []) {
       this.newLineCoord = data;
     },
-    setNewGeoJSONObject(data: Feature) {
+    setNewGeoJSONObject(data: Feature | null) {
       this.newGeoJSONObject = data;
     },
     setNewGeoJSONLine(data: LineString) {

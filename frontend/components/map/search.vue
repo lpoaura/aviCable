@@ -436,7 +436,7 @@ const enedisInfrastructureGeoJsonOptionsStyle = (feature: NetworkFeature) => {
 }
 
 
-const bufferedMortalityInfrastructureGeoJsonOptionsStyle = (_feature: Feature) => {
+const bufferedMortalityInfrastructureGeoJsonOptionsStyle = (_feature: Feature<GeometryObject> | undefined) => {
   const color = 'red'
   return {
     color: color,
@@ -446,7 +446,7 @@ const bufferedMortalityInfrastructureGeoJsonOptionsStyle = (_feature: Feature) =
   }
 }
 
-const bufferedSelectedFeatureGeoJsonOptionsStyle = (_feature: Feature) => {
+const bufferedSelectedFeatureGeoJsonOptionsStyle = (_feature: Feature<GeometryObject> | undefined) => {
   const color = '#03A9F4'
   return {
     color: color,
@@ -465,7 +465,7 @@ const bufferedSelectedFeatureGeoJsonOptionsStyle = (_feature: Feature) => {
 //   }
 // }
 
-const municipalitiesOptionsStyle = (_feature: Feature) => {
+const municipalitiesOptionsStyle = (_feature: Feature<GeometryObject> | undefined) => {
   return {
     color: '#333',
     fillColor: '#000',
@@ -481,17 +481,20 @@ const municipalitiesOptionsStyle = (_feature: Feature) => {
 // }
 // Watchers
 
-const displaySelectedFeature = (feature: Feature) => {
+const displaySelectedFeature = (feature: Feature<GeometryObject>) => {
+  if (!feature) return;
   const newObj = leaflet.geoJSON(feature)
   if (feature.geometry.type === 'Point') {
     mapObject.value?.setView(newObj.getBounds().getCenter(), 15)
   } else {
     mapObject.value?.fitBounds(newObj.getBounds(), { padding: [20, 20] })
   }
-  bufferedSelectedFeature.value = buffer(feature, 100, { units: 'meters' })
+  if (feature.geometry) {
+    bufferedSelectedFeature.value = buffer(feature, 100, { units: 'meters' })
+  }
 }
 
-watch(selectedFeature, (newVal, oldVal) => {
+watch(() => selectedFeature.value, (newVal, oldVal) => {
   if (newVal && JSON.stringify(newVal) !== JSON.stringify(oldVal)) {
     displaySelectedFeature(newVal)
   }
@@ -506,13 +509,14 @@ function isLayer(layer: Layer): layer is Layer {
   return false
 }
 
-watch(createLayer, (newLayer: NewLayerType, _oldLayer) => {
+watch(createLayer, (newLayer: NewLayerType | null, _oldLayer) => {
   if (newLayer && isLayer(newLayer)) {
     console.debug('set NewGeoJSONObject value')
     newGeoJSONObject.value = newLayer.toGeoJSON()
   } else {
     console.debug('Unique layer removed');
     // mapObject.value?.pm.disableDraw()
+    newGeoJSONObject.value = null
     mapObject.value?.pm.addControls({
       drawMarker: mode === 'point',
       drawCircleMarker: mode === 'circle-marker',
@@ -770,7 +774,7 @@ const hookUpDraw = async () => {
         console.debug('pm:change', newGeoJSONObject.value)
       })
       mapObject.value.on('pm:remove', ({ layer }: { layer: NewLayerType }) => {
-        newGeoJSONObject.value = null;
+        newGeoJSONObject.value = null
         createLayer.value = null;
         console.debug('map pm:remove', layer, newGeoJSONObject.value, createLayer.value)
         mapObject.value?.pm.globalDrawModeEnabled();
@@ -808,7 +812,7 @@ const lineColor = (feature: Feature) => {
     const sgmt_moving_risk = lastDiag.sgmt_moving_risk?.code
     const sgmt_landscape_integr_risk = lastDiag.sgmt_landscape_integr_risk?.code
     const sgmt_topo_integr_risk = lastDiag.sgmt_topo_integr_risk?.code
-    const note = levelNotes[sgmt_moving_risk] + levelNotes[sgmt_landscape_integr_risk] + levelNotes[sgmt_topo_integr_risk]
+    const note = (levelNotes[sgmt_moving_risk] ?? 0) + (levelNotes[sgmt_landscape_integr_risk] ?? 0) + (levelNotes[sgmt_topo_integr_risk] ?? 0)
     if (note < 4) {
       return 'blue'
     }
