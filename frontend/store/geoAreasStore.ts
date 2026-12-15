@@ -8,8 +8,8 @@ const persistedMunicipalitiesVisible = readPersisted<boolean>("geoAreas:municipa
 
 export const useGeoAreasStore = defineStore('geoAreas', {
   state: () => ({
-    municipalities: {} as GeoAreaFeatureCollection, // Infrastructure data
-    departements: {} as GeoAreaFeatureCollection,
+    municipalities: { type: 'FeatureCollection', features: [] } as GeoAreaFeatureCollection,
+    departements: { type: 'FeatureCollection', features: [] } as GeoAreaFeatureCollection,
     municipalitiesVisible: persistedMunicipalitiesVisible,
     departmentsVisible: false,
     // pointData: {}, // Pole and Pylon data
