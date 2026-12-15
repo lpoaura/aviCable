@@ -16,7 +16,7 @@
       <l-geo-json v-for="layer in validOtherNetworksLayers" :key="layer.name" :geojson="layer.data" :ref="layer.ref"
         :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name" layer-type='overlay'
         :visible="isOverlayVisible(layer.name, layer.visible)" />
-      <l-geo-json name="Mortalité" layer-type="overlay" ref="mortality"
+      <l-geo-json v-if="isValidFeatureCollection(mortalityData)" name="Mortalité" layer-type="overlay" ref="mortality"
         :geojson="mortalityData" :options="mortalityGeoJsonOptions()" :visible="isOverlayVisible('Mortalité', true)" />
       <l-geo-json v-if="bufferedSelectedFeature" :geojson="bufferedSelectedFeature"
         :options-style="bufferedSelectedFeatureGeoJsonOptionsStyle" />
