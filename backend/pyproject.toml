@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "avicable-backend"
-version = "0.0.1"
+version = "1.1.0"
 description = "overhead cables and birdlife - backend"
 authors = ["LPO AuRA <auvergne-rhone-alpes@lpo.fr>"]
 license = "AGPLv3"
