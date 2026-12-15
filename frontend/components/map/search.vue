@@ -63,6 +63,15 @@
     <div class="actions-stack">
       <utils-map-actions-menu v-if="!editMode" />
       <v-btn
+        v-if="mobile && editMode"
+        class="bottom-sheet-fab"
+        color="primary"
+        icon="mdi-format-list-bulleted"
+        size="large"
+        elevation="4"
+        @click="globalStore.bottomSheetOpen = true"
+      />
+      <v-btn
         v-if="mapReady && legendGroups.length > 0"
         class="legend-toggle-fab"
         icon="mdi-information-outline"
@@ -1156,12 +1165,18 @@ const reverseBBoxString = (bounds: LatLngBounds) => {
 .actions-stack {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 12px;
   align-items: center;
 }
 
 .legend-toggle-fab {
   background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  width: 48px;
+  height: 48px;
+}
+
+.bottom-sheet-fab {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
   width: 48px;
   height: 48px;

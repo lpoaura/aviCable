@@ -6,17 +6,6 @@
         <slot name="map">
           <map-search :edit-mode="false" />
         </slot>
-
-        <!-- Mobile: FAB to open content bottom sheet -->
-        <v-btn
-          v-if="mobile && !isSearchPage"
-          class="fab-map"
-          color="primary"
-          icon="mdi-format-list-bulleted"
-          size="large"
-          elevation="4"
-          @click="globalStore.bottomSheetOpen = true"
-        />
       </v-col>
 
       <!-- Content column: desktop & tablet side-by-side -->
