@@ -508,10 +508,10 @@ const infrastructureOnEachFeature = (feature: CablesFeature, layer: Layer) => {
     layer.on('popupopen', () => {
       const id = feature?.properties?.id
       const link = document.getElementById('MapInfrstrPopupLink');
-      link?.addEventListener('click', (event) => {
+      link?.addEventListener('click', async (event) => {
         event.preventDefault(); // Prevent the default anchor behavior
         if (['Point', 'Line'].includes(feature?.resourcetype) && !!id) {
-          router.push(`/infrastructures/${id}`)
+          await router.push(`/infrastructures/${id}`)
           if (mobile.value) globalStore.bottomSheetOpen = true
         }
       });
@@ -535,9 +535,9 @@ const mortalityOnEachFeature = (feature: MortalityFeature, layer: Layer) => {
     layer.on('popupopen', () => {
       const id = feature?.id
       const link = document.getElementById('MapMortalityPopupLink');
-      link?.addEventListener('click', (event) => {
+      link?.addEventListener('click', async (event) => {
         event.preventDefault(); // Prevent the default anchor behavior
-        router.push(`/mortality/${id}`)
+        await router.push(`/mortality/${id}`)
         if (mobile.value) globalStore.bottomSheetOpen = true
       });
     });

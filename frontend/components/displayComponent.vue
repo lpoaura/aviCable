@@ -45,10 +45,14 @@ const { countInfstr, infstrDataLoadingStatus } = storeToRefs(cableStore)
 const { countMortality, mortalityDataLoadingStatus } = storeToRefs(mortalityStore)
 
 watch(tab, (value) => {
-  router.push(`${route.path}${value}`)
+  if (route.path === '/search' && route.hash !== value) {
+    router.replace({ path: '/search', hash: value })
+  }
 })
 
 onMounted(() => {
-  router.push(`${route.path}${tab.value}`)
+  if (route.path === '/search' && route.hash !== tab.value) {
+    router.replace({ path: '/search', hash: tab.value })
+  }
 })
 </script>
