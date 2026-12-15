@@ -35,9 +35,25 @@
         les données" />
       </l-control>
       <l-control-layers />
+      <Legend
+        v-if="mapReady && showLegend"
+        :legendGroups="legendGroups"
+        :visibleOverlays="visibleOverlays"
+        @close="showLegend = false"
+      />
     </template>
     <utils-map-actions-menu v-if="!editMode" />
   </l-map>
+
+  <!-- Bouton pour basculer l'affichage de la légende -->
+  <v-btn
+    v-if="mapReady && legendGroups.length > 0"
+    class="legend-toggle-btn ma-2"
+    icon="mdi-information-outline"
+    @click="showLegend = !showLegend"
+    :class="{ 'active': showLegend }"
+    variant="text"
+  />
 </template>
 
 <script setup lang="ts">
@@ -46,6 +62,7 @@ import { storeToRefs } from 'pinia';
 import "leaflet.locatecontrol"
 import { OpenStreetMapProvider, GeoSearchControl } from "leaflet-geosearch"
 import { LMap, LTileLayer, LGeoJson, LControlLayers, LControl, LControlScale } from "@vue-leaflet/vue-leaflet";
+import Legend from './Legend.vue';
 import buffer from '@turf/buffer'
 import type { BBox, Feature, FeatureCollection, GeometryObject } from "geojson"
 import type { StoreGeneric } from "pinia"
@@ -79,6 +96,7 @@ const mapObject: Ref<typeof LMap | null> = ref(null)
 const createLayer: Ref<NewLayerType | null> = ref(null)
 //const createLayer: Reactive<Layer> = reactive({} as Layer)
 const mapReady: Ref<boolean> = ref(false)
+const showLegend: Ref<boolean> = ref(false)
 const router = useRouter()
 const { mobile } = useDisplay()
 const externalSourceDataZoomTreshold = 13
@@ -112,6 +130,195 @@ const { mortalityData } = storeToRefs(mortalityStore)
 const { baseLayers, selectedBaseLayerId, visibleOverlays } = storeToRefs(mapLayersStore)
 const { refreshData } = storeToRefs(globalStore)
 const { municipalities, municipalitiesVisible } = storeToRefs(geoAreasStore)
+
+// Légende
+type LegendItem = {
+  name: string
+  type: 'point' | 'line' | 'polygon'
+  color?: string
+  fillColor?: string
+  strokeColor?: string
+  weight?: number
+  dashArray?: string
+  opacity?: number
+  fillOpacity?: number
+  description?: string
+}
+
+type LegendGroup = {
+  name: string
+  type: 'layer'
+  isVisible: boolean
+  items: LegendItem[]
+}
+
+const legendGroups = computed((): LegendGroup[] => {
+  const groups: LegendGroup[] = []
+
+  // Lignes électriques
+  const showLines = isOverlayVisible('Lignes', true)
+  const linesItems: LegendItem[] = []
+
+  // Couche principale des lignes
+  linesItems.push({
+    name: 'Lignes',
+    type: 'line',
+    color: 'grey',
+    weight: 5,
+    description: 'Lignes électriques non évaluées'
+  })
+
+  // Lignes neutralisées
+  linesItems.push({
+    name: 'Lignes neutralisées',
+    type: 'line',
+    color: '#00ff00',
+    weight: 2,
+    description: 'Lignes neutralisées'
+  })
+
+  // Légende des risques pour les lignes
+  linesItems.push({
+    name: 'Faible risque',
+    type: 'line',
+    color: 'blue',
+    weight: 5,
+    description: 'Lignes à faible risque'
+  })
+  linesItems.push({
+    name: 'Risque moyen',
+    type: 'line',
+    color: 'orange',
+    weight: 5,
+    description: 'Lignes à risque moyen'
+  })
+  linesItems.push({
+    name: 'Risque élevé',
+    type: 'line',
+    color: 'red',
+    weight: 5,
+    description: 'Lignes à risque élevé'
+  })
+
+  groups.push({
+    name: 'Lignes électriques',
+    type: 'layer',
+    isVisible: showLines,
+    items: linesItems
+  })
+
+  // Supports
+  const showSupports = isOverlayVisible('Supports', true)
+  const supportsItems: LegendItem[] = []
+
+  supportsItems.push({
+    name: 'Supports',
+    type: 'point',
+    fillColor: 'grey',
+    strokeColor: 'grey',
+    weight: 0.5,
+    description: 'Supports électriques non évalués'
+  })
+
+  // Supports neutralisés
+  supportsItems.push({
+    name: 'Supports neutralisés',
+    type: 'point',
+    fillColor: '#00ff00',
+    weight: 0.5,
+    strokeColor: '#00ff00',
+    description: 'Supports neutralisés'
+  })
+
+  // Légende des risques pour les supports
+  supportsItems.push({
+    name: 'Faible attractivité',
+    type: 'point',
+    fillColor: 'blue',
+    description: 'Supports à faible attractivité'
+  })
+  supportsItems.push({
+    name: 'Attractivité moyenne',
+    type: 'point',
+    fillColor: 'orange',
+    description: 'Supports à attractivité moyenne'
+  })
+  supportsItems.push({
+    name: 'Forte attractivité',
+    type: 'point',
+    fillColor: 'red',
+    description: 'Supports à forte attractivité'
+  })
+
+  groups.push({
+    name: 'Supports',
+    type: 'layer',
+    isVisible: showSupports,
+    items: supportsItems
+  })
+
+  // Mortalité
+  const showMortality = isOverlayVisible('Mortalité', true)
+  const mortalityItems: LegendItem[] = []
+
+  mortalityItems.push({
+    name: 'Mortalité',
+    type: 'point',
+    fillColor: 'red',
+    description: 'Points de mortalité'
+  })
+
+  groups.push({
+    name: 'Mortalité',
+    type: 'layer',
+    isVisible: showMortality,
+    items: mortalityItems
+  })
+
+  // Communes
+  const showMunicipalities = isOverlayVisible('Communes', municipalitiesVisible.value)
+  const municipalitiesItems: LegendItem[] = []
+
+  municipalitiesItems.push({
+    name: 'Communes',
+    type: 'polygon',
+    color: '#333',
+    fillColor: '#000',
+    weight: 1,
+    opacity: 0.7,
+    fillOpacity: 0,
+    description: 'Limites des communes'
+  })
+
+  groups.push({
+    name: 'Communes',
+    type: 'layer',
+    isVisible: showMunicipalities,
+    items: municipalitiesItems
+  })
+
+  // Réseaux externes
+  const showEnedis = isOverlayVisible('Réseau ENEDIS', false)
+  const externalItems: LegendItem[] = []
+
+  externalItems.push({
+    name: 'Réseau ENEDIS',
+    type: 'line',
+    color: 'rgba(46,125,50,1)',
+    weight: 1.5,
+    dashArray: '3, 7, 3, 7',
+    description: 'Infrastructure ENEDIS'
+  })
+
+  groups.push({
+    name: 'Réseaux externes',
+    type: 'layer',
+    isVisible: showEnedis,
+    items: externalItems
+  })
+
+  return groups
+})
 
 // Synchroniser municipalitiesVisible avec visibleOverlays au montage
 if (municipalitiesVisible.value && visibleOverlays.value['Communes'] === undefined) {
@@ -862,5 +1069,24 @@ const reverseBBoxString = (bounds: LatLngBounds) => {
   font-size: 15px;
   background-color: red;
   border-radius: 50%;
+}
+
+.legend-toggle-btn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid #ddd;
+}
+
+.legend-toggle-btn.active {
+  background-color: rgba(25, 118, 210, 0.9);
+  color: white;
 }
 </style>
