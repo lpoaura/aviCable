@@ -5,7 +5,7 @@
       <l-tile-layer v-for="baseLayer in baseLayers" :key="baseLayer.id" :name="baseLayer.name" :url="baseLayer.url"
         :visible="isBaseLayerVisible(baseLayer)" :attribution="baseLayer.attribution"
         :layer-type="baseLayer.layer_type" />
-      <template v-f="otherNetworksLayersReady = true">
+      <template v-if="otherNetworksLayersReady">
         <l-geo-json v-for="(layer, index) in validInfrastructuresLayers" :key='index' :geojson="layer.data"
           :ref="layer.ref" :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name"
           layer-type="overlay" :visible="isOverlayVisible(layer.name, true)"
@@ -329,7 +329,7 @@ const legendGroups = computed((): LegendGroup[] => {
   })
 
   // Réseaux externes
-  const showEnedis = isOverlayVisible('Réseau ENEDIS', false)
+  const showEnedis = isOverlayVisible('Réseau ENEDIS', true)
   const externalItems: LegendItem[] = []
 
   externalItems.push({
@@ -354,6 +354,11 @@ const legendGroups = computed((): LegendGroup[] => {
 // Synchroniser municipalitiesVisible avec visibleOverlays au montage
 if (municipalitiesVisible.value && visibleOverlays.value['Communes'] === undefined) {
   mapLayersStore.setOverlayVisibility('Communes', true)
+}
+
+// Initialiser visibleOverlays pour les réseaux externes
+if (visibleOverlays.value['Réseau ENEDIS'] === undefined) {
+  mapLayersStore.setOverlayVisibility('Réseau ENEDIS', true)
 }
 
 const iconDict: { [key: string]: string } = {
@@ -412,14 +417,13 @@ const operatedInfraStructureLayers = computed(() => [
 
 const otherNetworksLayers = computed(() => [
   {
-    visible: isOverlayVisible('Réseau ENEDIS', false),
+    visible: isOverlayVisible('Réseau ENEDIS', true),
     data: enedisInfrastructure.value,
     options: enedisInfrastructureGeoJsonOptions,
     optionsStyle: enedisInfrastructureGeoJsonOptionsStyle,
     name: 'Réseau ENEDIS',
     ref: 'hta_bt'
   },
-
 ])
 
 const validInfrastructuresLayers = computed(() => {
@@ -827,10 +831,10 @@ const handleBBox = debounce((bbox: BBox) => {
   }
 
   if (zoom.value >= externalSourceDataZoomTreshold && mapObject.value) {
-    if (isOverlayVisible('Réseau ENEDIS', false)) {
+    if (isOverlayVisible('Réseau ENEDIS', true)) {
       cableStore.getEnedisInfrastructure(reverseBBoxString(mapObject.value.getBounds()));
     }
-    // if (isOverlayVisible('Réseau RTE', false)) {
+    // if (isOverlayVisible('Réseau RTE', true)) {
     //   cableStore.getRteInfrastructure(reverseBBoxString(mapObject.value.getBounds()));
     // }
   } else {

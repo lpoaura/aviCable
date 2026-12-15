@@ -158,7 +158,7 @@ export const useCablesStore = defineStore('cables', {
     },
     async getEnedisInfrastructure(bbox: string) {
       // Monthly updated
-      console.debug('bbox', bbox)
+      console.debug('<getEnedisInfrastructure> bbox', bbox)
       const params = {
         bbox: bbox,
         //bbox: `${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`,
@@ -168,8 +168,8 @@ export const useCablesStore = defineStore('cables', {
       const controller = new AbortController();
       this.controllers.add(controller);
       const { signal } = controller;
-      console.debug('getEnedisInfrastructure', signal)
-      console.debug('query params', { signal, params })
+      console.debug('<getEnedisInfrastructure> signal', signal)
+      console.debug('<getEnedisInfrastructure> params', { signal, params })
       try {
         const [{ data: reseauBt }, { data: reseauHta }, { data: poteaux }] = await Promise.all([
           useFetch<NetworkFeatureCollection>(
