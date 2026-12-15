@@ -481,7 +481,7 @@ const mortalityPopupContent = (feature: MortalityFeature) => `
     </h2>
     <p>${feature.properties?.death_cause?.label} - ${feature.properties?.date}</p>
     <button class="v-btn v-btn--slim w-100 v-theme--light bg-success v-btn--density-default v-btn--size-default v-btn--variant-flat" type="button" id="MapMortalityPopupLink" data-route="/mortality/${feature.id}">
-      Fiche mortalité
+      Voir la fiche
     </button>
   </div>
 `
