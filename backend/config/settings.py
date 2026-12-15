@@ -94,7 +94,9 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        # users/templates en priorité pour surcharger les templates
+        # email de djoser
+        "DIRS": [BASE_DIR / "users" / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
