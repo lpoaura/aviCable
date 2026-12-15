@@ -1,21 +1,10 @@
 <template>
-  <div class="map-legend" v-if="visibleGroups && visibleGroups.length > 0">
-    <div class="legend-header">
-      <span>Légende</span>
-      <v-btn
-        icon="mdi-close"
-        density="compact"
-        variant="text"
-        size="small"
-        @click="emit('close')"
-      />
-    </div>
-
-    <div class="legend-content">
+  <div class="legend-content" v-if="props.legendGroups && props.legendGroups.length > 0">
       <div
-        v-for="(group, groupIndex) in visibleGroups"
+        v-for="(group, groupIndex) in props.legendGroups"
         :key="'group-' + groupIndex"
         class="legend-group"
+        :class="{ 'legend-group-disabled': !group.isVisible }"
       >
         <div class="legend-group-header">
           <span>{{ group.name }}</span>
@@ -26,6 +15,7 @@
             v-for="(item, index) in group.items"
             :key="'item-' + groupIndex + '-' + index"
             class="legend-item"
+            :class="{ 'legend-item-disabled': !group.isVisible }"
           >
             <div class="legend-symbol">
               <!-- Symbole pour les points -->
@@ -74,7 +64,6 @@
         </div>
       </div>
     </div>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -113,13 +102,6 @@ const props = defineProps({
 
 const emit = defineEmits(['close'])
 
-const visibleGroups = computed(() => {
-  return props.legendGroups.filter(group => {
-    // Vérifier si le groupe ou au moins un de ses éléments est visible
-    return group.isVisible
-  })
-})
-
 const getLineStyle = (item: LegendItem) => {
   const color = item.color || '#000'
   const weight = item.weight || 2
@@ -144,36 +126,10 @@ const getPolygonBorderStyle = (item: LegendItem) => {
 </script>
 
 <style scoped>
-.map-legend {
-  position: absolute;
-  bottom: 20px;
-  right: 50px; /* Pour éviter de chevaucher l'échelle */
-  z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.95);
-  border-radius: 8px;
-  padding: 12px;
-  max-width: 350px;
-  max-height: 80vh;
-  overflow-y: auto;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
-  border: 1px solid #ddd;
-}
-
-.legend-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #eee;
-  font-weight: 600;
-  font-size: 14px;
-}
-
 .legend-content {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .legend-group {
@@ -247,5 +203,13 @@ const getPolygonBorderStyle = (item: LegendItem) => {
   color: #666;
   margin-top: 2px;
   font-style: italic;
+}
+
+.legend-group-disabled {
+  opacity: 0.6;
+}
+
+.legend-item-disabled {
+  opacity: 0.6;
 }
 </style>

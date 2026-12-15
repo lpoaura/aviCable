@@ -28,32 +28,63 @@
         :options-style="bufferedSelectedFeatureGeoJsonOptionsStyle" />
       <l-geo-json v-if="bufferedMortalityInfrastructure" :geojson="bufferedMortalityInfrastructure"
         :options-style="bufferedMortalityInfrastructureGeoJsonOptionsStyle" />
-      <l-control-scale position="bottomright" />
-      <l-control v-if="zoom < 10" class="leaflet-control" position="bottomright">
+      <l-control-scale position="bottomleft" />
+      <l-control v-if="zoom < 10" class="leaflet-control" position="bottomleft">
         <v-alert density="compact" type="warning" title="Information" text="Zoomez pour
         afficher
         les données" />
       </l-control>
-      <l-control-layers />
-      <Legend
-        v-if="mapReady && showLegend"
-        :legendGroups="legendGroups"
-        :visibleOverlays="visibleOverlays"
-        @close="showLegend = false"
-      />
+      <l-control-layers position="topright" />
+      <l-control position="bottomleft" class="attribution-control">
+        <div class="attribution-text">
+          <a href="https://leafletjs.com" target="_blank">Leaflet</a> |
+          <span v-if="getCurrentBaseLayer">© {{ getCurrentBaseLayerAttribution }}</span>
+        </div>
+      </l-control>
+      <l-control position="topright" class="legend-control-container">
+        <v-card
+          v-if="mapReady && showLegend && legendGroups.length > 0"
+          class="legend-panel"
+        >
+          <v-card-title class="pa-2 legend-header d-flex align-center justify-space-between">
+            <span>Légende</span>
+            <v-btn
+              icon="mdi-close"
+              density="compact"
+              variant="text"
+              size="small"
+              @click="showLegend = false"
+            />
+          </v-card-title>
+
+          <v-divider />
+
+          <v-card-text class="pa-4 legend-scrollable">
+            <LegendContent
+              :legendGroups="legendGroups"
+              :visibleOverlays="visibleOverlays"
+            />
+          </v-card-text>
+        </v-card>
+      </l-control>
     </template>
-    <utils-map-actions-menu v-if="!editMode" />
   </l-map>
 
-  <!-- Bouton pour basculer l'affichage de la légende -->
-  <v-btn
-    v-if="mapReady && legendGroups.length > 0"
-    class="legend-toggle-btn ma-2"
-    icon="mdi-information-outline"
-    @click="showLegend = !showLegend"
-    :class="{ 'active': showLegend }"
-    variant="text"
-  />
+  <!-- Contrôles en bas à droite -->
+  <div class="map-bottom-controls">
+    <div class="actions-stack">
+      <utils-map-actions-menu v-if="!editMode" />
+      <v-btn
+        v-if="mapReady && legendGroups.length > 0"
+        class="legend-toggle-fab"
+        icon="mdi-information-outline"
+        @click="showLegend = !showLegend"
+        size="large"
+        fab
+        :class="{ 'active': showLegend }"
+      />
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -62,7 +93,7 @@ import { storeToRefs } from 'pinia';
 import "leaflet.locatecontrol"
 import { OpenStreetMapProvider, GeoSearchControl } from "leaflet-geosearch"
 import { LMap, LTileLayer, LGeoJson, LControlLayers, LControl, LControlScale } from "@vue-leaflet/vue-leaflet";
-import Legend from './Legend.vue';
+import LegendContent from './LegendContent.vue';
 import buffer from '@turf/buffer'
 import type { BBox, Feature, FeatureCollection, GeometryObject } from "geojson"
 import type { StoreGeneric } from "pinia"
@@ -419,6 +450,14 @@ const isBaseLayerVisible = (baseLayer: { id: number; default?: boolean }) => {
 const isOverlayVisible = (name: string, defaultValue: boolean = true) => {
   return visibleOverlays.value[name] ?? defaultValue;
 };
+
+const getCurrentBaseLayer = computed(() => {
+  return baseLayers.value.find(layer => layer.id === selectedBaseLayerId.value);
+});
+
+const getCurrentBaseLayerAttribution = computed(() => {
+  return getCurrentBaseLayer.value?.attribution || '© OpenStreetMap';
+});
 
 const infrastructurePopupContent = (feature: CablesFeature) => `
   <div>
@@ -1072,10 +1111,6 @@ const reverseBBoxString = (bounds: LatLngBounds) => {
 }
 
 .legend-toggle-btn {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  z-index: 1000;
   width: 40px;
   height: 40px;
   min-width: 40px;
@@ -1088,5 +1123,93 @@ const reverseBBoxString = (bounds: LatLngBounds) => {
 .legend-toggle-btn.active {
   background-color: rgba(25, 118, 210, 0.9);
   color: white;
+}
+
+.legend-control-container {
+  z-index: 1000;
+  pointer-events: none;
+  margin-right: 10px;
+  margin-top: 50px;
+}
+
+.legend-control-container > * {
+  pointer-events: auto;
+}
+
+.legend-panel {
+  width: 380px;
+  max-height: calc(100vh - 100px);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.legend-scrollable {
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+.legend-header {
+  padding: 8px 12px !important;
+  background: rgba(255, 255, 255, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: auto;
+}
+
+.map-bottom-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 0px;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+}
+
+.legend-toggle-fab {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  width: 48px;
+  height: 48px;
+}
+
+.legend-toggle-fab:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+.legend-toggle-fab.active {
+  background: rgba(25, 118, 210, 0.9) !important;
+  color: white !important;
+}
+
+.attribution-control {
+  pointer-events: auto;
+  margin-left: 10px;
+}
+
+.attribution-text {
+  font-size: 11px;
+  color: #666;
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  pointer-events: auto;
+}
+
+.attribution-text a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.attribution-text a:hover {
+  text-decoration: underline;
 }
 </style>
