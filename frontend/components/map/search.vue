@@ -1,13 +1,15 @@
 <template>
-  <l-map id="map" ref="searchMap" class="d-flex" :zoom="zoom" :center="center" :prefer-canvas="true"
-    @ready="hookUpDraw" @zoom="getBbox" @moveend="getBbox">
+  <l-map id="map" ref="searchMap" class="d-flex" :zoom="zoom" :center="center" :prefer-canvas="true" @ready="hookUpDraw"
+    @zoom="getBbox" @moveend="getBbox">
     <template v-if="mapReady">
       <l-tile-layer v-for="baseLayer in baseLayers" :key="baseLayer.id" :name="baseLayer.name" :url="baseLayer.url"
-        :visible="isBaseLayerVisible(baseLayer)" :attribution="baseLayer.attribution" :layer-type="baseLayer.layer_type" />
+        :visible="isBaseLayerVisible(baseLayer)" :attribution="baseLayer.attribution"
+        :layer-type="baseLayer.layer_type" />
       <template v-f="otherNetworksLayersReady = true">
         <l-geo-json v-for="(layer, index) in validInfrastructuresLayers" :key='index' :geojson="layer.data"
           :ref="layer.ref" :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name"
-          layer-type="overlay" :visible="isOverlayVisible(layer.name, true)" @ready="infrastructureLayersReady = true" />
+          layer-type="overlay" :visible="isOverlayVisible(layer.name, true)"
+          @ready="infrastructureLayersReady = true" />
       </template>
       <template v-if="infrastructureLayersReady">
         <l-geo-json v-for="(layer, index) in validOperatedInfrastructuresLayers" :key='index' :geojson="layer.data"
@@ -53,7 +55,7 @@ import type { MortalityFeature } from '~/types/mortality';
 import type { CablesFeature, NetworkFeatureCollection, NetworkFeature, NewLayerType } from '~/types/cables';
 // import 'leaflet.control.layers.tree';
 await import("@geoman-io/leaflet-geoman-free");
-
+import { useDisplay } from 'vuetify'
 
 
 // Props
@@ -78,6 +80,7 @@ const createLayer: Ref<NewLayerType | null> = ref(null)
 //const createLayer: Reactive<Layer> = reactive({} as Layer)
 const mapReady: Ref<boolean> = ref(false)
 const router = useRouter()
+const { mobile } = useDisplay()
 const externalSourceDataZoomTreshold = 13
 const infrastructureLayersReady: Ref<boolean> = ref(false)
 const otherNetworksLayersReady: Ref<boolean> = ref(false)
@@ -262,6 +265,7 @@ const infrastructureOnEachFeature = (feature: CablesFeature, layer: Layer) => {
         event.preventDefault(); // Prevent the default anchor behavior
         if (['Point', 'Line'].includes(feature?.resourcetype) && !!id) {
           router.push(`/infrastructures/${id}`)
+          if (mobile.value) globalStore.bottomSheetOpen = true
         }
       });
     });
@@ -287,6 +291,7 @@ const mortalityOnEachFeature = (feature: MortalityFeature, layer: Layer) => {
       link?.addEventListener('click', (event) => {
         event.preventDefault(); // Prevent the default anchor behavior
         router.push(`/mortality/${id}`)
+        if (mobile.value) globalStore.bottomSheetOpen = true
       });
     });
   }

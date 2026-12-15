@@ -8,6 +8,7 @@ interface GlobalStoreState {
   drawer: boolean; // Replace 'any' with a more specific type if possible
   userAvatar: number;
   refreshData: boolean;
+  bottomSheetOpen: boolean;
 }
 
 export const useGlobalStore = defineStore("global", {
@@ -15,6 +16,7 @@ export const useGlobalStore = defineStore("global", {
     drawer: false,
     userAvatar: 7,
     refreshData: false,
+    bottomSheetOpen: false,
   }),
   getters: {
     getUserAvatar(state) {

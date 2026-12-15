@@ -13,6 +13,9 @@
     "type": "Type",
     "valid": "Valid"
   },
+  "layout": {
+    "panel": "Details"
+  },
   "nav":{
     "application": "Application",
     "admin": "Administration",

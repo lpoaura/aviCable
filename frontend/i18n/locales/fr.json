@@ -73,6 +73,9 @@
     "confirmNewPassword": "Confirmer le nouveau mot de passe",
     "passwordResetSuccess": "Votre mot de passe a été modifié avec succès, vous pouvez vous connecter"
   },
+  "layout": {
+    "panel": "Détails"
+  },
   "nav": {
     "application": "Application",
     "admin": "Administration",
