@@ -5,24 +5,18 @@
       <l-tile-layer v-for="baseLayer in baseLayers" :key="baseLayer.id" :name="baseLayer.name" :url="baseLayer.url"
         :visible="isBaseLayerVisible(baseLayer)" :attribution="baseLayer.attribution"
         :layer-type="baseLayer.layer_type" />
-      <template v-if="otherNetworksLayersReady">
-        <l-geo-json v-for="(layer, index) in validInfrastructuresLayers" :key='index' :geojson="layer.data"
-          :ref="layer.ref" :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name"
-          layer-type="overlay" :visible="isOverlayVisible(layer.name, true)"
-          @ready="infrastructureLayersReady = true" />
-      </template>
-      <template v-if="infrastructureLayersReady">
-        <l-geo-json v-for="(layer, index) in validOperatedInfrastructuresLayers" :key='index' :geojson="layer.data"
-          :ref="layer.ref" :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name"
-          layer-type="overlay" :visible="isOverlayVisible(layer.name, true)" />
-      </template>
-      <l-geo-json v-if="municipalities && !(Object.keys(municipalities).length === 0)" name="Communes"
-        layer-type="overlay" ref="municipalitiesLayer" :geojson="municipalities"
+      <l-geo-json v-for="layer in validInfrastructuresLayers" :key="layer.name" :geojson="layer.data"
+        :ref="layer.ref" :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name"
+        layer-type="overlay" :visible="isOverlayVisible(layer.name, true)" />
+      <l-geo-json v-for="layer in validOperatedInfrastructuresLayers" :key="layer.name" :geojson="layer.data"
+        :ref="layer.ref" :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name"
+        layer-type="overlay" :visible="isOverlayVisible(layer.name, true)" />
+      <l-geo-json name="Communes" layer-type="overlay" ref="municipalitiesLayer" :geojson="municipalities"
         :options-style="municipalitiesOptionsStyle" :visible="isOverlayVisible('Communes', municipalitiesVisible)" />
-      <l-geo-json v-for="(layer, index) in validOtherNetworksLayers" :key='index' :geojson="layer.data" :ref="layer.ref"
+      <l-geo-json v-for="layer in validOtherNetworksLayers" :key="layer.name" :geojson="layer.data" :ref="layer.ref"
         :options="layer.options(layer.data)" :options-style="layer.optionsStyle" :name="layer.name" layer-type='overlay'
-        @ready="otherNetworksLayersReady = true" :visible="isOverlayVisible(layer.name, layer.visible)" />
-      <l-geo-json v-if="isValidFeatureCollection(mortalityData)" name="Mortalité" layer-type="overlay" ref="mortality"
+        :visible="isOverlayVisible(layer.name, layer.visible)" />
+      <l-geo-json name="Mortalité" layer-type="overlay" ref="mortality"
         :geojson="mortalityData" :options="mortalityGeoJsonOptions()" :visible="isOverlayVisible('Mortalité', true)" />
       <l-geo-json v-if="bufferedSelectedFeature" :geojson="bufferedSelectedFeature"
         :options-style="bufferedSelectedFeatureGeoJsonOptionsStyle" />
@@ -35,12 +29,6 @@
         les données" />
       </l-control>
       <l-control-layers position="topright" />
-      <l-control position="bottomleft" class="attribution-control">
-        <div class="attribution-text">
-          <a href="https://leafletjs.com" target="_blank">Leaflet</a> |
-          <span v-if="getCurrentBaseLayer">© {{ getCurrentBaseLayerAttribution }}</span>
-        </div>
-      </l-control>
       <l-control position="topright" class="legend-control-container">
         <v-card
           v-if="mapReady && showLegend && legendGroups.length > 0"
@@ -210,11 +198,11 @@ const legendGroups = computed((): LegendGroup[] => {
 
   // Légende des risques pour les lignes
   linesItems.push({
-    name: 'Faible risque',
+    name: 'Risque faible',
     type: 'line',
     color: 'blue',
     weight: 5,
-    description: 'Lignes à faible risque'
+    description: 'Lignes à risque faible'
   })
   linesItems.push({
     name: 'Risque moyen',
@@ -263,22 +251,22 @@ const legendGroups = computed((): LegendGroup[] => {
 
   // Légende des risques pour les supports
   supportsItems.push({
-    name: 'Faible attractivité',
+    name: 'Risque faible',
     type: 'point',
     fillColor: 'blue',
-    description: 'Supports à faible attractivité'
+    description: 'Supports à risque faible'
   })
   supportsItems.push({
-    name: 'Attractivité moyenne',
+    name: 'Risque moyen',
     type: 'point',
     fillColor: 'orange',
-    description: 'Supports à attractivité moyenne'
+    description: 'Supports à risque moyen'
   })
   supportsItems.push({
-    name: 'Forte attractivité',
+    name: 'Risque élevé',
     type: 'point',
     fillColor: 'red',
-    description: 'Supports à forte attractivité'
+    description: 'Supports à risque élevé'
   })
 
   groups.push({
@@ -368,7 +356,7 @@ const iconDict: { [key: string]: string } = {
 }
 const levelNotes: { [key: string]: number } = { 'RISK_L': 1, 'RISK_M': 2, 'RISK_H': 3 }
 // const rteColor: string = '#00838F' // Vuetify cyan-darken-3
-const enedisColor = (item: NetworkFeature) => item.properties.type === 'Underground' ? 'rgba(46,125,50,0.6)' : 'rgba(46,125,50,1)' // Vuetify green-darken-3
+const enedisColor = (item: NetworkFeature) => item.properties.type === 'Underground' ? 'rgba(0,0,255,0.6)' : 'rgba(0,176,240,1)' // Vuetify green-darken-3
 const enedisDash = (item: NetworkFeature) => item.properties.type === 'Underground' ? '3, 7, 3, 7' : '7, 3, 3, 3'
 
 // const baseTree = [
@@ -826,8 +814,8 @@ const handleBBox = debounce((bbox: BBox) => {
     infstrDataLoadingStatus.value = false;
     infstrData.value = {};
     opData.value = {};
-    mortalityData.value = {} as FeatureCollection;
-    municipalities.value = {} as FeatureCollection;
+    mortalityData.value = { type: 'FeatureCollection', features: [] };
+    municipalities.value = { type: 'FeatureCollection', features: [] };
   }
 
   if (zoom.value >= externalSourceDataZoomTreshold && mapObject.value) {
@@ -838,7 +826,7 @@ const handleBBox = debounce((bbox: BBox) => {
     //   cableStore.getRteInfrastructure(reverseBBoxString(mapObject.value.getBounds()));
     // }
   } else {
-    enedisInfrastructure.value = {} as NetworkFeatureCollection;
+    enedisInfrastructure.value = { type: 'FeatureCollection', features: [] } as NetworkFeatureCollection;
     //rteInfrastructure.value = {} as NetworkFeatureCollection;
   }
 
@@ -911,12 +899,6 @@ const hookUpDraw = async () => {
 
     // GeoLocate plugin
     leaflet.control.locate({ icon: 'mdi mdi-crosshairs-gps' }).addTo(mapObject.value)
-
-    // const treeControl = L.control.layers.tree(baseTree).addTo(mapObject.value);
-
-    console.debug('mapObject.value', mapObject.value)
-
-
 
     // GeoSearch plugin
     const provider = new OpenStreetMapProvider()
