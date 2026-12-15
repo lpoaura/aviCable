@@ -969,6 +969,7 @@ const hookUpDraw = async () => {
         })
         newGeoJSONObject.value = layer.toGeoJSON()
         createLayer.value = layer
+        if (mobile.value) setTimeout(() => { globalStore.bottomSheetOpen = true }, 1000)
         layer.on('pm:dragdisable', ({ layer }: { layer: NewLayerType }) => {
           newGeoJSONObject.value = layer.toGeoJSON()
         })
